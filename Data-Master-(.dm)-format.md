@@ -12,9 +12,9 @@ An example of a Data Master file with a dissimilarity attribute `dist` is the fi
     C
     D
     dist FULL
-    0  7  9 10
-    7  0 10 11
-    9 10  0  3
+     0  7  9 10
+     7  0 10 11
+     9 10  0  3
     10 11  3  0
 
 The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1.
