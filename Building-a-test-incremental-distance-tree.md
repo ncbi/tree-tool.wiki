@@ -1,0 +1,41 @@
+These commands will build an incremental distance tree in a current directory:
+
+    # Create the incremental distance tree directory inc/
+    $ $DT/phylogeny/distTree_inc_init.sh inc 10000 linExp 0 NAN NAN ""
+
+    # "Implement" the requested scripts; all scripts are dummy except request2dissim.sh
+    $ sed -i 's/exit 1//1' inc/objects_in_tree.sh
+    $ sed -i 's/exit 1//1' inc/outlier2db.sh
+    $ sed 's|DT|'$DT'|g' $DT/phylogeny/inc_test/script/request2dissim.sh > inc/request2dissim.sh
+    $ sed 's|DT|'$DT'|g' $DT/phylogeny/inc_test/script/request_closest.sh > inc/request_closest.sh
+
+    # Get the protein hash codes of 120 genomes which are needed to compute dissimilarities
+    $ cp $DT/phylogeny/inc_test/hash.tar.gz .
+    $ tar -xzf hash.tar.gz 
+    $ rm hash.tar.gz
+
+    # Create a random subset of 100 genomes for the initial tree
+    $ ls hash | sort -R | head -100 | sort > subset
+
+    # Initial tree of 100 objects
+    $ $DT/phylogeny/distTree_inc_complete.sh inc subset 0
+    $ rm data.dm
+
+    # Add 20 remaining objects to inc/new/
+    $ ls hash > all
+    $ $DT/setMinus all subset > new
+    $ rm all
+    $ $DT/trav new "cp /dev/null inc/new/%f"
+    $ rm new
+
+    # Add the 20 objects in inc/new/ to the tree incrementally (10 incrementations will be done)
+    $ $DT/phylogeny/distTree_inc.sh inc 2
+    $ rm leaf_errors.*
+
+    # Show the status of the incremental distance tree
+    $ $DT/phylogeny/distTree_inc_status.sh inc 5
+
+    # Create the tree in the Newick format
+    $ $DT/phylogeny/printDistTree inc/tree -order > tree.nw
+
+
