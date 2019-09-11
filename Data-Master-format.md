@@ -1,4 +1,4 @@
-Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.
+Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.<br>
 These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` is omitted.
 
 An example of a Data Master file with a dissimilarity attribute `dist` is the file `phylogeny/data/tree4.dm`:
@@ -17,9 +17,9 @@ An example of a Data Master file with a dissimilarity attribute `dist` is the fi
      9 10  0  3
     10 11  3  0
 
-The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1.
-The line after `ATTRIBUTES` says that there is one two-way non-negative attribute `dist` where each number is non-negative and has 0 decimals.
-The 4 lines after `DATA` contain the names of the 4 objects (it is actually an object-attribute table, but there are no one-way attributes).
+The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1.<br>
+The line after `ATTRIBUTES` says that there is one two-way non-negative attribute `dist` where each number is non-negative and has 0 decimals.<br>
+The 4 lines after `DATA` contain the names of the 4 objects (it is actually an object-attribute table, but there are no one-way attributes).<br>
 Then the line `dist FULL` indicates that below is a square 4 x 4 matrix of the two-way attribute `dist`, aka an object-object table.
 
 This is the beginning of the file `/phylogeny/data/Saccharomyces.dm`:
@@ -35,14 +35,14 @@ This is the beginning of the file `/phylogeny/data/Saccharomyces.dm`:
     1163408 11905256
     1363498 11606437
 
-Here there are 501 objects, their names are GenBank assembly identifiers.
-And there are two attributes: one regular attribute `obj_size` and one two-way attribute `cons`.
-The attribute `obj_size` is the length of genomes in bp.
-The objects and the regular, one-way, attribute `obj_size` are in the object-attribute table following the keyword  `DATA`.
-After the object-attribute table there is a square 501 x 501 matrix of the second attribute, dissimilarity `cons`.
+Here there are 501 objects, their names are GenBank assembly identifiers.<br>
+And there are two attributes: one regular attribute `obj_size` and one two-way attribute `cons`.<br>
+The attribute `obj_size` is the length of genomes in bp.<br>
+The objects and the regular, one-way, attribute `obj_size` are in the object-attribute table following the keyword  `DATA`.<br>
+After the object-attribute table there is a square 501 x 501 matrix of the second attribute, dissimilarity `cons`.<br>
 The number of decimals, 8 for the attribute `cons`, does not affect the computation, but is used for the printing of the attribute values.
 
-The keywords `OBJNUM`, `NAME`, `ATTRIBUTES` etc. are case-insensitive.
+The keywords `OBJNUM`, `NAME`, `ATTRIBUTES` etc. are case-insensitive.<br>
 The names of objects and attributes are case-sensitive.
 
 
