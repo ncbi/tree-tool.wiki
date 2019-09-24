@@ -8,6 +8,14 @@ PAUP* version used: `Portable version 4.0b10 for Unix`
     paup> Set criterion=distance;
     paup> dset objective=lsfit power=2;
     paup> hsearch
+    ...
+        Elapsed   Taxa      Rearr.   -- Number of trees --      Best
+           time  added      tried    saved    left-to-swap   tree(s)
+      --------------------------------------------------------------
+        0:01:00      -         247       1          1      3148.9391
+        ...
+        1:00:07      -       14984       1          1      1334.1309
+        ^C
 
 ### Run `makeDistTree`
     $DT/phylogeny/makeDistTree -data $DT/phylogeny/data//Saccharomyces -variance sqr -optimize
