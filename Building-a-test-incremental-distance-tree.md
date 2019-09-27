@@ -25,7 +25,7 @@ These commands will build an incremental distance tree in a current directory:
     $ ls hash > all
     $ $DT/setMinus all subset > new
     $ rm all
-    $ $DT/trav new "cp /dev/null inc/new/%f"
+    $ $DT/trav new "touch inc/new/%f"
     $ rm new
 
     # Add the 20 objects in inc/new/ to the tree incrementally (10 incrementations will be done)
