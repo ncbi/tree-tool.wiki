@@ -1,7 +1,7 @@
 These commands will build an incremental distance tree in a current directory:
 
     # Create the incremental distance tree directory inc/
-    $ $DT/phylogeny/distTree_inc_init.sh inc 10000 linExp 0 NAN NAN ""
+    $ $DT/phylogeny/distTree_inc_init.sh inc 10000 linExp 0 NAN NAN "" 0
 
     # "Implement" the requested scripts; all scripts are dummy except request2dissim.sh
     $ sed -i 's/exit 1//1' inc/objects_in_tree.sh
