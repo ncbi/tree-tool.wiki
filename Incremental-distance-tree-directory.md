@@ -14,6 +14,8 @@ which contains the following files and subdirectories:<br>
     * `new/`: directory containing the names of new objects to be added to the tree and to be removed from this directory, the reservoir of objects;
     * `outlier-genogroup`: optional file with genogroup outliers (set~$G$ in Section~\ref{sec:inc});
     * `runlog`: start times of step~\ref{alg:iter} of the incremental distance tree building;
+    * `phen/`: directory with "phenotype" attributes of objects`
+    * `phen_large`: 0 or 1; 1 means that the files in the `phen/` directory are grouped into subdirectories named `file2hash(<file name>)`;
     * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
     * `finished`: empty file created if the iterations of step~\ref{alg:iter} of the incremental tree building are finished;
 * Optional empty files created manually acting as Boolean flags. The presence of these files controls the work of `distTree_inc.sh`:
