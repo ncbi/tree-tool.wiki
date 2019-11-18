@@ -1,5 +1,5 @@
 Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.<br>
-These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` is omitted.
+These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` should be omitted.
 
 An example of a Data Master file with a dissimilarity attribute `dist` is the file `phylogeny/data/tree4.dm`:
 
