@@ -42,7 +42,7 @@ The objects and the regular, one-way, attribute `obj_size` are in the object-att
 After the object-attribute table there is a square 501 x 501 matrix of the second attribute, dissimilarity `cons`.<br>
 The number of decimals, 8 for the attribute `cons`, does not affect the computation, but is used for the printing of the attribute values.
 
-The keywords `OBJNUM`, `NAME`, `ATTRIBUTES` etc. are case-insensitive.<br>
+The keywords `OBJNUM`, `NAME`, `ATTRIBUTES`, `POSITIVE2` etc. are case-insensitive.<br>
 The names of objects and attributes are case-sensitive.
 
 
