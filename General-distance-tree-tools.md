@@ -57,11 +57,20 @@ Main parameters:
 * `-genogroup_under_genogroup` _table_: Output file with lines: `<node1 LCA name> <node2 LCA name>`, where nodes belong to different genogroups, but node1 is a child of node2.
 
 ### `$DT/phylogeny/newick2tree`
+Convert a newick tree to the `makeDistTree` tree format.<br>
+Parameter: Input newick tree.
 
 ### `$DT/phylogeny/tree2obj.sh`
+Print the list of objects of a distance tree.<br>
+Parameter: Input distance tree made by `makeDistTree`.
 
 ### `$DT/phylogeny/hybrid2list.sh`
+Extract the list of hybrid objects from the file _hybrid_triangles_ made by `makeDistTree` and print it.<br>
+Parameter: file _hybrid_triangles_.
 
 ### `$DT/dm/dm2subset`
-
-
+Print a subset of a .dm-file.
+Parameters:
+* _file_: Input .dm-file;
+* _objNameFName_: Input file with object names defining the subset;
+* `-exclude`: Exclude the list of objects _objNameFName_, otherwise include.
