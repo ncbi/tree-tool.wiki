@@ -39,8 +39,22 @@ Main parameters:
 
 
 ### `$DT/phylogeny/printDistTree`
+Main parameters:
+* `-input_tree`: Input tree file
+* `-name_match` _name_match_: File with lines: `<name_old> <tab> <name_new>`, to replace leaf names;
+* `-decimals` _decimals_: Number of decimals in arc lengths, default = 6;
+* `-format` { newick | itree (makeDistTree output) | ASNT (textual ASN.1) } : default = `newick`;
+* `-ext_name`: Extended leaf names for `newick`;
+* `-order`: Order subtrees by the number of leaves descending,
 
 ### `$DT/phylogeny/tree2genogroup`
+Find genogroups in a tere given a distance threshold.<br>
+Main parameters:
+* _input_tree_: Input tree file;
+* _genogroup_dist_: Max. distance between objects of the same genogroup;
+* `-genogroup_table` _table_: Output file with lines: `<object> <genogroup leader>`;
+* `-genogroups` _genogroups_: Output file with the names of the interior nodes which are genogroup roots;
+* `-genogroup_under_genogroup` _table_: Output file with lines: `<node1 LCA name> <node2 LCA name>`, where nodes belong to different genogroups, but node1 is a child of node2.
 
 ### `$DT/phylogeny/newick2tree`
 
