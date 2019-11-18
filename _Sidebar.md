@@ -1,4 +1,4 @@
-[Overview](https://github.com/vbrover/dm/wiki)
+[Overview](https://github.com/vbrover/dm/wiki/Distance-tree-building-tools)
 
 * [Installation](https://github.com/vbrover/dm/wiki/Installation)
 * [Data Master format](https://github.com/vbrover/dm/wiki/Data-Master-format)
