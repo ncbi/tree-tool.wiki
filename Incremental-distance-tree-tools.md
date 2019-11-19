@@ -12,7 +12,7 @@ Create an incremental distance tree directory with constant parameter files and 
 ### `$DT/phylogeny/distTree_inc_complete.sh`
 For an incremental distance tree directory and a list of objects 
 compute a complete pairwise dissimilarity matrix, store it in a Data Master file `data.dm` 
-and build a distance tree by the algorithm of Section~\ref{sec:init}.
+and build a distance tree.
 
 ### `$DT/phylogeny/calibrateDissims.sh`
 Test specific variance or dissimilarity parameters on a pairwise dissimilarity matrix stored in a Data Master file, 
@@ -21,10 +21,9 @@ e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
 ### `$DT/phylogeny/distTree_inc.sh`
 Incremental distance tree building, Section~\ref{sec:inc}.<br>
 The second parameter:
-* 0: skip adding new objects and do only the final optimization, i.e. only step~\ref{alg:finalOpt};
-* 1: leave at most $0.015 \ |S|$ objects unprocessed;
-* 2: process $\mathfrak S$ completely using the stopping condition  $\mathfrak S \ne \emptyset$ instead of  
-$|\mathfrak S| \ge 0.015 \ |S|$ in step~\ref{alg:iter}.
+* 0: skip adding new objects and do only the final optimization;
+* 1: leave the objects of the last incomplete iteration unprocessed;
+* 2: process all reservoir objects completely.
 
 ### `$DT/phylogeny/distTree_inc_delete.sh`
 Delete a list of objects from the tree in an incremental distance tree directory.
