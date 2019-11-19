@@ -19,7 +19,7 @@ Test specific variance or dissimilarity parameters on a pairwise dissimilarity m
 e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
 
 ### `$DT/phylogeny/distTree_inc.sh`
-Incremental distance tree building, Section~\ref{sec:inc}.<br>
+Incremental distance tree building.<br>
 The second parameter:
 * 0: skip adding new objects and do only the final optimization;
 * 1: leave the objects of the last incomplete iteration unprocessed;
