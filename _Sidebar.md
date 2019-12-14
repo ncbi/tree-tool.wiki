@@ -2,7 +2,7 @@
 
 * [Installation](https://github.com/vbrover/dm/wiki/Installation)
 * [Data Master format](https://github.com/vbrover/dm/wiki/Data-Master-format)
-* General distance tree
+* Smalldistance tree
   * [General distance tree tools](https://github.com/vbrover/dm/wiki/General-distance-tree-tools)
   * [Examples of application of the general distance tree tools](https://github.com/vbrover/dm/wiki/Examples-of-application-of-the-general-distance-tree-tools)
   * [Comparison with PAUP*](https://github.com/vbrover/dm/wiki/Comparison-with-PAUP)
