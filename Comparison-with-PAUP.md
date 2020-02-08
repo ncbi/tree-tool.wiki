@@ -18,7 +18,7 @@ PAUP* version used: `Portable version 4.0b10 for Unix`
         ^C
 
 ### Run `makeDistTree`
-    $DT/phylogeny/makeDistTree -data $DT/phylogeny/data//Saccharomyces -variance sqr -optimize
+    $DT/phylogeny/makeDistTree -data $DT/phylogeny/data/Saccharomyces -variance sqr -variance_dissim -optimize
 
 Takes 2 min.<br>
-Abs. criterion = 5.5770e+02.
+Abs. criterion = 6.4861e+02.
