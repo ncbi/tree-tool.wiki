@@ -13,9 +13,11 @@ To install the code in a current directory:
 
     # Run tests (optional; slow due to extra checks)
     $ cd dm
+    # Time: ~1 min.
     $ ./dm_test.sh 1
     # Check that exit code = 0
     $ cd ../phylogeny
+    3 Time: ~30 min. on a 1200 MHz computer
     $ ./distTree_test.sh go
     # Check that exit code = 0
 
