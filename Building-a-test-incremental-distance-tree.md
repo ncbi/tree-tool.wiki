@@ -29,7 +29,7 @@ These commands will build an incremental distance tree in a current directory:
     $ rm new
 
     # Add the 20 objects in inc/new/ to the tree incrementally (10 incrementations will be done)
-    $ $DT/phylogeny/distTree_inc.sh inc 2
+    $ $DT/phylogeny/distTree_inc.sh inc 1
     $ rm leaf_errors.*
 
     # Show the status of the incremental distance tree
