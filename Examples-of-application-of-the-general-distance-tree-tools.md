@@ -5,7 +5,7 @@
        -hybridness_min 1.2  -delete_hybrids Saccharomyces.hybrid  -dissim_boundary 0.675 \
        -output_tree Saccharomyces.tree
 
-#### Optimization of an existing tree using a subset of dissimilarities with a change of dissimilarity variance:
+#### Optimize of an existing tree using a subset of dissimilarities with a change of dissimilarity variance:
 
     $DT/phylogeny/tree2obj.sh Saccharomyces.tree > Saccharomyces.list
     $DT/dm/dm2subset $DT/phylogeny/data/Saccharomyces Saccharomyces.list > subset.dm
