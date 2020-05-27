@@ -1,5 +1,5 @@
 General data analysis tools
 
-Small phylogenetic tree
+Small distance tree
 
-Large phylogenetic tree
+Incremental distance tree
