@@ -13,7 +13,6 @@ To install the code in a current directory:
 
     # Compile
     $ cd $DT
-    # Requires g++
     $ ./make.sh
     # All files are in $DT/
 
