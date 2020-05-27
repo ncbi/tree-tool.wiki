@@ -1,4 +1,5 @@
-These commands will build an incremental distance tree in a current directory:
+These below commands will build an incremental distance tree in a current directory.<br>
+The variable ``$DT`` defined in the Installation section will be used.
 
     # Create the incremental distance tree directory inc/
     $ $DT/phylogeny/distTree_inc_init.sh inc 10000 linExp 0 NAN NAN "" 0
