@@ -1,3 +1,9 @@
+Dependencies:
+* UNIX
+* ``bash``
+* ``make``
+* ``g++`` of 2014 standard or higher
+
 To install the code in a current directory:
 
     # Create the directory dm/ containing the code
