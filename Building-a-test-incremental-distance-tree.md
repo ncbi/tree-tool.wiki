@@ -6,8 +6,10 @@ These commands will build an incremental distance tree in a current directory:
     # "Implement" the requested scripts; all scripts are dummy except request2dissim.sh
     $ sed -i 's/exit 1//1' inc/objects_in_tree.sh
     $ sed -i 's/exit 1//1' inc/outlier2db.sh
-    $ sed 's|DT|'$DT'|g' $DT/phylogeny/inc_test/script/request2dissim.sh > inc/request2dissim.sh
-    $ sed 's|DT|'$DT'|g' $DT/phylogeny/inc_test/script/request_closest.sh > inc/request_closest.sh
+    $ sed 's|DT|'$DT'|g' $DT/phylogeny/inc_test/script/request2dissim.sh \
+        > inc/request2dissim.sh
+    $ sed 's|DT|'$DT'|g' $DT/phylogeny/inc_test/script/request_closest.sh \
+        > inc/request_closest.sh
 
     # Get the protein hash codes of 120 genomes which are needed to compute dissimilarities
     $ cp $DT/phylogeny/inc_test/hash.tar.gz .
