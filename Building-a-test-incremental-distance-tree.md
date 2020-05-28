@@ -43,5 +43,5 @@ The variable ``$DT`` defined in the
     # Create the tree in the Newick format
     $ $DT/phylogeny/printDistTree inc/tree -order > tree.nw
   
-    # To add more objects, create the list "new" and go to "Add additional objects to the tree" above
+    # To add more objects, create the list "new" and go to "Add new objects to the tree" above
 
