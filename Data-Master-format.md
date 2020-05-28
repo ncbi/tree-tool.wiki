@@ -1,7 +1,25 @@
 Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.<br>
 These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` should be omitted.
 
-An example of a Data Master file with a dissimilarity attribute `dist` is the file `phylogeny/data/tree4.dm`:
+_Objects_ (or entities) is something which can be sampled and observed.
+
+_Arttributes_ are functions of objects.<br>
+A _one-way_ attribute is a function of one object. For example, if a "human" is an object, then "weight" is a one-way attribute of a human.<br>
+A _two-way_ attribute is a function of two objects. For example, if a "city" is an object, then "distance" is a two-way attribute of a pair of cities.<br>
+
+Attributes have a [scale](https://www.statisticshowto.com/scales-of-measurement/) 
+which can be:
+* interval (``real``, ``integer`` or ``real2`` in Data Master)
+* ratio (``positive``, ``probability`` or ``positive2`` in Data Master)
+* ``nominal``
+* ordinal (not yet implemented in data Master)
+* ``Boolean`` or ``CompactBoolean``
+
+The ``real2`` and ``positive2`` are two-way attributes.
+
+The above scale names are case-insensitive.
+
+An example of a Data Master file with a dissimilarity two-way attribute `dist` is the file `phylogeny/data/tree4.dm`:
 
     OBJNUM 4 NAME NOMULT
     ATTRIBUTES
@@ -17,7 +35,7 @@ An example of a Data Master file with a dissimilarity attribute `dist` is the fi
      9 10  0  3
     10 11  3  0
 
-The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1.<br>
+The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1. (_Multiplicity_ is the number of repetitions.)<br>
 The line after `ATTRIBUTES` says that there is one two-way non-negative attribute `dist` where each number is non-negative and has 0 decimals.<br>
 The 4 lines after `DATA` contain the names of the 4 objects (it is actually an object-attribute table, but there are no one-way attributes).<br>
 Then the line `dist FULL` indicates that below is a square 4 x 4 matrix of the two-way attribute `dist`, aka an object-object table.
