@@ -22,9 +22,9 @@ To install the code in a current directory:
     $ cd dm
     # Time: ~1 min.
     $ ./dm_test.sh 1
-    # Check that exit code = 0
+    # Check that the last printed line is "SUCCESS!"
     $ cd ../phylogeny
     3 Time: ~30 min. on a 1200 MHz computer
     $ ./distTree_test.sh go
-    # Check that exit code = 0
+    # Check that the last printed line is "SUCCESS!"
 
