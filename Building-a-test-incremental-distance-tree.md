@@ -26,14 +26,14 @@ The variable ``$DT`` defined in the
     $ $DT/phylogeny/distTree_inc_complete.sh inc subset 0
     $ rm data.dm
 
-    ##### Add additional objects to the tree #####
     $ ls hash > all
     $ $DT/setMinus all subset > new
     $ rm all
-    $ $DT/trav new "touch inc/new/%f"
-    $ rm new
 
-    # Add the 20 objects in inc/new/ to the tree incrementally (10 incrementations will be done)
+    ##### Add new objects to the tree #####
+    $ $DT/trav new "touch inc/new/%f"
+
+    # Add the objects in inc/new/ to the tree incrementally
     $ $DT/phylogeny/distTree_inc.sh inc 1
     $ rm leaf_errors.*
 
@@ -43,5 +43,5 @@ The variable ``$DT`` defined in the
     # Create the tree in the Newick format
     $ $DT/phylogeny/printDistTree inc/tree -order > tree.nw
   
-    # To add more objects, go to "Add additional objects to the tree" above
+    # To add more objects, create the list "new" and go to "Add additional objects to the tree" above
 
