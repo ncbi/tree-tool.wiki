@@ -1,5 +1,7 @@
 These below commands will build an incremental distance tree in a current directory.<br>
-The variable ``$DT`` defined in the Installation section will be used.
+The variable ``$DT`` defined in the 
+[Installation](https://github.com/vbrover/dm/wiki/Installation)
+ section will be used.
 
     # Create the incremental distance tree directory inc/
     $ $DT/phylogeny/distTree_inc_init.sh inc 10000 linExp 0 NAN NAN "" 0
@@ -24,7 +26,7 @@ The variable ``$DT`` defined in the Installation section will be used.
     $ $DT/phylogeny/distTree_inc_complete.sh inc subset 0
     $ rm data.dm
 
-    # Add 20 remaining objects to inc/new/
+    ##### Add additional objects to the tree #####
     $ ls hash > all
     $ $DT/setMinus all subset > new
     $ rm all
@@ -40,5 +42,6 @@ The variable ``$DT`` defined in the Installation section will be used.
 
     # Create the tree in the Newick format
     $ $DT/phylogeny/printDistTree inc/tree -order > tree.nw
-
+  
+    # To add more objects, go to "Add additional objects to the tree" above
 
