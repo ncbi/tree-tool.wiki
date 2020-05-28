@@ -54,10 +54,9 @@ This is the beginning of the file `/phylogeny/data/Saccharomyces.dm`:
     1363498 11606437
 
 Here there are 501 objects, their names are GenBank assembly identifiers.<br>
-And there are two attributes: one regular attribute `obj_size` and one two-way attribute `cons`.<br>
-The attribute `obj_size` is the length of genomes in bp.<br>
-The objects and the regular, one-way, attribute `obj_size` are in the object-attribute table following the keyword  `DATA`.<br>
-After the object-attribute table there is a square 501 x 501 matrix of the second attribute, dissimilarity `cons`.<br>
+And there are two attributes: one one-way attribute `obj_size` (the length of genomes in bp) and one two-way attribute `cons` ("conservation" dissimilarity).<br>
+The objects and the one-way attribute `obj_size` are in the object-attribute table following the keyword  `DATA`.<br>
+After the object-attribute table there is a square 501 x 501 matrix of the second attribute `cons`.<br>
 The number of decimals, 8 for the attribute `cons`, does not affect the computation, but is used for the printing of the attribute values.
 
 The keywords `OBJNUM`, `NAME`, `ATTRIBUTES`, `POSITIVE2` etc. are case-insensitive.<br>
