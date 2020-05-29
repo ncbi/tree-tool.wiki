@@ -64,14 +64,26 @@ The names of objects and attributes are case-sensitive.
 
 # Formal Syntax
 
-    <Data Master file> ::= 
-       {# <comment> <new_line>}*
+    <file> ::= 
+       {# <comment> <new line>}*
        OBJNUM <spaces> <objnum> <spaces> [NO]NAME <spaces> [NO]MULT <spaces>
        ATTRIBUTES <spaces>
-         <Attribute>* <spaces>
+         <attribute>* <spaces>
        DATA
 
+    <objnum> ::= <natural>
+    <attribute> ::= <name> <spaces> <type>
+    <type> ::=   {REAL | REAL2 | POSITIVE | POSITIVE2 | PROBABILITY} <decimals>} 
+               | {INTEGER | BOOLEAN | COMPACTBOOLEAN} 
+               |  NOMINAL <category>+
+    <decimals> ::= <natural>
+    <category> ::= <name>
+    <spaces> ::= <space> <space>*
+
 Where<br>
-``<new_line>`` is a new line character;<br>
-``<spaces>`` is a non-empty sequence of spaces, tabs or new lines;<br>
-``<comment>`` is a character string not containing a ``<new_line>``.
+all keywords are case-insensitive;<br>
+``<new line>`` is a new line character;<br>
+``<space>`` is a space, tab or ``<new line>``;<br>
+``<comment>`` is a character string not containing ``<new_line>``<br>
+``<natural>`` is a non-negative integer;<br>
+``<name>`` is a string not containing ``<space>``, case sensitive<br>
