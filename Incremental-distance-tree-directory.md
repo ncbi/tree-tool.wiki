@@ -30,9 +30,11 @@ Update genogroup information in the database, find genogroup outliers and print 
         * list of objects
         * in_tree: 0/1
     * `outlier2db.sh`
-    * `request2dissim.sh`: input file `request`, output file `dissim.add`, output file `log` for error messages.<br>
-Each line of `request` has format: _obj_name1 obj_name2_.<br>
-Each line of `dissim.add` has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
+    * `request2dissim.sh`: Compute dissimilarities for requested pairs of objects.<br>
+       Parameters:<br>
+        * input file of pairs of objects where each line has format: _obj_name1 obj_name2_
+        * output file where each line has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
+        * output log file for error messages
     * `request_closest.sh`: input parameter: object; output: pairs of objects to request dissimilarities for;
     * `qc.sh`: quality control: check whether the tree in the incremental distance tree directory and the subdirectory `new/` match the database;
 * Temporary files created and deleted by `distTree_inc.sh`.
