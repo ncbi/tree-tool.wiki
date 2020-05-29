@@ -40,7 +40,7 @@ Main parameters:
 
 ### `$DT/phylogeny/printDistTree`
 Main parameters:
-* `-input_tree`: Input tree file
+* Input tree file
 * `-name_match` _name_match_: File with lines: `<name_old> <tab> <name_new>`, to replace leaf names;
 * `-decimals` _decimals_: Number of decimals in arc lengths, default = 6;
 * `-format` { newick | itree (makeDistTree output) | ASNT (textual ASN.1) } : default = `newick`;
