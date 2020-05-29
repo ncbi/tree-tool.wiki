@@ -85,7 +85,7 @@ The names of objects and attributes are case-sensitive.
     <row> ::= [<object> <spaces>] [<multiplicity> <spaces>] {<value> <spaces>}+    
     <object> ::= <name>
 
-    <addition> ::= <object comments> | <two-way attribute> | <pairs>
+    <addition> ::= <object comments> | <two-way attribute> | <pair data>
 
     <object comments> ::= 
        COMMENT <spaces> <new_line>
@@ -104,6 +104,13 @@ The names of objects and attributes are case-sensitive.
     <pairs> ::= <pair>*
     <pair> ::= <object> <spaces> <object> <spaces> <value> [<spaces> <comment>] <new line>
 
+    <pair data> ::= 
+       PAIR_DATA <spaces> <pair data pairnum> <spaces> <pair data attrnum> <spaces> <pair data attribute>*
+       <pair data row>*
+    <pair data attrnum> ::= <natural>
+    <pair data attribute> ::= <name> <spaces>
+    <pair data row> ::= <object> <spaces> <object> <spaces> <pair data value>*
+
 Where<br>
 * all keywords are case-insensitive
 * ``<comment>`` is a character string not containing ``<new_line>``
@@ -117,6 +124,8 @@ Where<br>
 * ``<partial objnum>`` is not greater than ``<objnum>``
 * the number of ``<value>`` in ``<partial matrix>`` is ``<partial objnum>``
 * the number of ``<pair>`` is ``<pairnum>``
+* the number of ``<pair data row>`` is ``<pair data pairnum>``
+* the number of ``<pair data attribute>`` and ``<pair data value>`` is ``<pair data attrnum>``
 * ``<value>`` is the value of a corresponding attribute, it must match the attribute type; missing values are "?" or "NAN" for reals; reals also can be "INF" and "-INF"
 * ``<new line>`` is a new line character
 * ``<space>`` is a space, tab or ``<new line>``
