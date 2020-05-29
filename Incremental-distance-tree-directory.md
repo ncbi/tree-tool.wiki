@@ -25,7 +25,10 @@ which contains the following files and subdirectories:<br>
 The information on which object of the reservoir is an outlier, in the tree or yet unprocessed is stored in a "database" which most conveniently can be a relational database. The database also stores the genogroup partitioning of the objects. The code for database interaction is not provided.
     * `genogroup2db.sh`: input is file `genogroup_table`; output is file `outlier-genogroup`.<br> 
 Update genogroup information in the database, find genogroup outliers and print them in `outlier-genogroup`;
-    * `objects_in_tree.sh`: parameters: list of objects, 0/1 
+    * `objects_in_tree.sh`: Tell the database whether a list of objects is or is not in the tree.<br>
+       Parameters:<br>
+        * list of objects
+        * in_tree: 0/1
     * `outlier2db.sh`
     * `request2dissim.sh`: input file `request`, output file `dissim.add`, output file `log` for error messages.<br>
 Each line of `request` has format: _obj_name1 obj_name2_.<br>
