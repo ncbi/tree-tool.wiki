@@ -95,9 +95,14 @@ The names of objects and attributes are case-sensitive.
     <two-way attribute> ::= <name> <spaces> <two-way data>
     <two-way data> ::=   FULL <spaces> <full_matrix> 
                        | PARTIAL <spaces> <partial objnum> <spaces> <partial matrix> 
-                       | PAIRS <spaces> <pairs>
+                       | PAIRS <spaces> <pairnum> <spaces> <pairs>
+
     <partial objnum> ::= <natural>
     <partial matrix> ::= <object> <value>*
+
+    <pairnum> ::= <natural>
+    <pairs> ::= <pair>*
+    <pair> ::= <object> <spaces> <object> <spaces> <value> [<spaces> <comment>] <new line>
 
 Where<br>
 * all keywords are case-insensitive
@@ -111,6 +116,7 @@ Where<br>
 * ``<full matrix>`` is a square matrix of ``<value>``
 * ``<partial objnum>`` is not greater than ``<objnum>``
 * the number of ``<value>`` in ``<partial matrix>`` is ``<partial objnum>``
+* the number of ``<pair>`` is ``<pairnum>``
 * ``<value>`` is the value of a corresponding attribute, it must match the attribute type; missing values are "?" or "NAN" for reals; reals also can be "INF" and "-INF"
 * ``<new line>`` is a new line character
 * ``<space>`` is a space, tab or ``<new line>``
