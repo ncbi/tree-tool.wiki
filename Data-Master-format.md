@@ -105,7 +105,8 @@ The names of objects and attributes are case-sensitive.
     <pair> ::= <object> <spaces> <object> <spaces> <value> [<spaces> <comment>] <new line>
 
     <pair data> ::= 
-       PAIR_DATA <spaces> <pair data pairnum> <spaces> <pair data attrnum> <spaces> <pair data attribute>*
+       PAIR_DATA <spaces> <pair data pairnum> <spaces> <pair data attrnum> <spaces> 
+         <pair data attribute>*
        <pair data row>*
     <pair data attrnum> ::= <natural>
     <pair data attribute> ::= <name> <spaces>
