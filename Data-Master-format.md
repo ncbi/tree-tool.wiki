@@ -73,6 +73,8 @@ The names of objects and attributes are case-sensitive.
          <row>*
        <addition>*
 
+    <spaces> ::= <space> <space>*
+
     <objnum> ::= <natural>
     <attribute> ::= <name> <spaces> <type>
     <type> ::=   {REAL | REAL2 | POSITIVE | POSITIVE2 | PROBABILITY} <decimals>
@@ -80,20 +82,35 @@ The names of objects and attributes are case-sensitive.
                | NOMINAL <category>+
     <decimals> ::= <natural>
     <category> ::= <name>
-    <row> ::= [<object> <spaces>] [<multiplicity> <spaces>] {<value> <spaces>}+
+    <row> ::= [<object> <spaces>] [<multiplicity> <spaces>] {<value> <spaces>}+    
     <object> ::= <name>
+
     <addition> ::= <object comments> | <two-way attribute> | <pairs>
-    <spaces> ::= <space> <space>*
+
+    <object comments> ::= 
+       COMMENT <spaces> <new_line>
+       <object comment>*
+    <object comment> ::= <comment> <newline>
+
+    <two-way attribute> ::= <name> <spaces> <two-way data>
+    <two-way data> ::=   FULL <spaces> <full_matrix> 
+                       | PARTIAL <spaces> <partial objnum> <spaces> <partial matrix> 
+                       | PAIRS <spaces> <pairs>
+    <partial objnum> ::= <natural>
+    <partial matrix> ::= <object> <value>*
 
 Where<br>
 * all keywords are case-insensitive
 * ``<comment>`` is a character string not containing ``<new_line>``
 * attribute types ending with "2" are two-way attributes, otherwise one-way attributes
 * the number of ``<row>`` is ``<objnum>``
+* the number of ``<object comment>`` is ``<objnum>``
 * the number of ``<value>`` is the number of one-way attributes
 * ``<name>`` is a string not containing ``<space>``, case sensitive
 * ``<multiplicity>`` is a non-negative real number
-* ``<value>`` is the value of a corresponding one-way attribute, it must match the attribute type; missing values are "?" or "NAN" for reals; reals also can be "INF" and "-INF"
+* ``<full matrix>`` is a square matrix of ``<value>``
+* the number of ``<value>`` in ``<partial matrix>`` is ``<partial objnum>``
+* ``<value>`` is the value of a corresponding attribute, it must match the attribute type; missing values are "?" or "NAN" for reals; reals also can be "INF" and "-INF"
 * ``<new line>`` is a new line character
 * ``<space>`` is a space, tab or ``<new line>``
 * ``<natural>`` is a non-negative integer
