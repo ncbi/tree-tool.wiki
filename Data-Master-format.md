@@ -109,6 +109,7 @@ Where<br>
 * ``<name>`` is a string not containing ``<space>``, case sensitive
 * ``<multiplicity>`` is a non-negative real number
 * ``<full matrix>`` is a square matrix of ``<value>``
+* ``<partial objnum>`` is not greater than ``<objnum>``
 * the number of ``<value>`` in ``<partial matrix>`` is ``<partial objnum>``
 * ``<value>`` is the value of a corresponding attribute, it must match the attribute type; missing values are "?" or "NAN" for reals; reals also can be "INF" and "-INF"
 * ``<new line>`` is a new line character
