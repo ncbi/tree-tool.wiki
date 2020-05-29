@@ -123,6 +123,7 @@ Where<br>
 * ``<multiplicity>`` is a non-negative real number
 * ``<full matrix>`` is a square matrix of ``<value>``
 * ``<partial objnum>`` is not greater than ``<objnum>``
+* in ``<pairs>`` the object pairs must be ordered alphabetically, and if the same pair is present more than once its values are averaged
 * the number of ``<value>`` in ``<partial matrix>`` is ``<partial objnum>``
 * the number of ``<pair>`` is ``<pairnum>``
 * the number of ``<pair data row>`` is ``<pair data pairnum>``
