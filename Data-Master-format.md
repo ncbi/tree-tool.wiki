@@ -68,22 +68,32 @@ The names of objects and attributes are case-sensitive.
        {# <comment> <new line>}*
        OBJNUM <spaces> <objnum> <spaces> [NO]NAME <spaces> [NO]MULT <spaces>
        ATTRIBUTES <spaces>
-         <attribute>* <spaces>
-       DATA
+         {<attribute> <spaces>}+
+       DATA <spaces>
+         <row>*
+       <addition>*
 
     <objnum> ::= <natural>
     <attribute> ::= <name> <spaces> <type>
-    <type> ::=   {REAL | REAL2 | POSITIVE | POSITIVE2 | PROBABILITY} <decimals>} 
-               | {INTEGER | BOOLEAN | COMPACTBOOLEAN} 
-               |  NOMINAL <category>+
+    <type> ::=   {REAL | REAL2 | POSITIVE | POSITIVE2 | PROBABILITY} <decimals>
+               | INTEGER | BOOLEAN | COMPACTBOOLEAN
+               | NOMINAL <category>+
     <decimals> ::= <natural>
     <category> ::= <name>
+    <row> ::= [<object> <spaces>] [<multiplicity> <spaces>] {<value> <spaces>}+
+    <object> ::= <name>
+    <addition> ::= <object comments> | <two-way attribute> | <pairs>
     <spaces> ::= <space> <space>*
 
 Where<br>
-all keywords are case-insensitive;<br>
-``<new line>`` is a new line character;<br>
-``<space>`` is a space, tab or ``<new line>``;<br>
-``<comment>`` is a character string not containing ``<new_line>``<br>
-``<natural>`` is a non-negative integer;<br>
-``<name>`` is a string not containing ``<space>``, case sensitive<br>
+* all keywords are case-insensitive
+* ``<comment>`` is a character string not containing ``<new_line>``
+* attribute types ending with "2" are two-way attributes, otherwise one-way attributes
+* the number of ``<row>`` is ``<objnum>``
+* the number of ``<value>`` is the number of one-way attributes
+* ``<name>`` is a string not containing ``<space>``, case sensitive
+* ``<multiplicity>`` is a non-negative real number
+* ``<value>`` is the value of a corresponding one-way attribute, it must match the attribute type; missing values are "?" or "NAN" for reals; reals also can be "INF" and "-INF"
+* ``<new line>`` is a new line character
+* ``<space>`` is a space, tab or ``<new line>``
+* ``<natural>`` is a non-negative integer
