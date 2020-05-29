@@ -62,4 +62,16 @@ The number of decimals, 8 for the attribute `cons`, does not affect the computat
 The keywords `OBJNUM`, `NAME`, `ATTRIBUTES`, `POSITIVE2` etc. are case-insensitive.<br>
 The names of objects and attributes are case-sensitive.
 
+# Formal Syntax
 
+    <Data Master file> ::= 
+       {# <comment> <new_line>}*
+       OBJNUM <spaces> <objnum> <spaces> [NO]NAME <spaces> [NO]MULT <spaces>
+       ATTRIBUTES <spaces>
+         <Attribute>* <spaces>
+       DATA
+
+Where<br>
+``<new_line>`` is a new line character;<br>
+``<spaces>`` is a non-empty sequence of spaces, tabs or new lines;<br>
+``<comment>`` is a character string not containing a ``<new_line>``.
