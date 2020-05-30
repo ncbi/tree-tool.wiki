@@ -133,45 +133,49 @@ Where<br>
 * ``<space>`` is a space, tab or ``<new line>``
 * ``<natural>`` is a non-negative integer
 
-# Converters
+# Executables
 
-attr2_2attr1
+All executables are in the subdirectory `dm`.
 
-attr2_2pairs
+## Converters
 
-pairs2Boolean
+### `attr2_2attr1`
 
-pairs2attr2
+### `attr2_2pairs`
 
-sim2dist
+### `pairs2Boolean`
 
-cols2dm.sh
+### `pairs2attr2`
 
-pairs2dm.sh  
+### `sim2dist`
 
-partial2dm.sh
+### `cols2dm.sh`
 
-# General operations
+### `pairs2dm.sh`
 
-dm2objs
+### `partial2dm.sh`
 
-dm2space
+## General operations
 
-dm2subset
+### `dm2objs`
 
-dm_merge
+### `dm2space`
 
-printDataset
+### `dm2subset`
 
-# Attribute transformation
+### `dm_merge`
 
-attr2log
+### `printDataset`
 
-attr2power
+## Attribute transformation
 
-char2attr
+### `attr2log`
 
-attr2_2power
+### `attr2power`
 
-attr2_multiply
+### `char2attr`
+
+### `attr2_2power`
+
+### `attr2_multiply`
 
