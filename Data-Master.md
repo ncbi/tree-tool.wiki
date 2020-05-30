@@ -1,3 +1,7 @@
+"Data Master" is a package of executables for general data analysis.
+
+# Data File Format
+
 Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.<br>
 These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` should be omitted.
 
@@ -17,7 +21,7 @@ which can be:
 
 The ``real2`` and ``positive2`` are two-way attributes.
 
-# Examples
+## Examples
 
 An example of a Data Master file with a dissimilarity two-way attribute `dist` is the file `phylogeny/data/tree4.dm`:
 
@@ -62,7 +66,7 @@ The number of decimals, 8 for the attribute `cons`, does not affect the computat
 The keywords `OBJNUM`, `NAME`, `ATTRIBUTES`, `POSITIVE2` etc. are case-insensitive.<br>
 The names of objects and attributes are case-sensitive.
 
-# Formal Syntax
+## Formal Syntax
 
     <file> ::= 
        {# <comment> <new line>}*
@@ -135,7 +139,7 @@ Where<br>
 
 # Executables
 
-All executables are in the subdirectory `dm`.
+Executables are in the subdirectory `dm`.
 
 ## Converters
 
@@ -155,7 +159,7 @@ All executables are in the subdirectory `dm`.
 
 ### `partial2dm.sh`
 
-## General operations
+## General Operations
 
 ### `dm2objs`
 
@@ -167,7 +171,7 @@ All executables are in the subdirectory `dm`.
 
 ### `printDataset`
 
-## Attribute transformation
+## Attribute Transformation
 
 ### `attr2log`
 
@@ -179,3 +183,30 @@ All executables are in the subdirectory `dm`.
 
 ### `attr2_multiply`
 
+## Data Analysis Tools
+
+### `attrs`
+
+### `clust`
+
+### `clust_binomial`
+
+### `count`
+
+### `distTriangle`
+
+### `linreg`
+
+### `logreg`
+
+### `mds`
+
+### `pca`
+
+### `pca2clusters`
+
+### `positiveAverage`
+
+### `threshold`
+
+### `uniKernel`
