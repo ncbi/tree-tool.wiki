@@ -2,7 +2,7 @@
 
 * [Dependencies](https://github.com/vbrover/dm/wiki/Dependencies)
 * [Installation](https://github.com/vbrover/dm/wiki/Installation)
-* [Data Master format](https://github.com/vbrover/dm/wiki/Data-Master-format)
+* [Data Master](https://github.com/vbrover/dm/wiki/Data-Master)
 * Small distance tree
   * [Small distance tree tools](https://github.com/vbrover/dm/wiki/Small-distance-tree-tools)
   * [Examples of application of the small distance tree tools](https://github.com/vbrover/dm/wiki/Examples-of-application-of-the-general-distance-tree-tools)
