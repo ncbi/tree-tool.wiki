@@ -17,7 +17,7 @@ which can be:
 
 The ``real2`` and ``positive2`` are two-way attributes.
 
-The above scale names are case-insensitive.
+# Examples
 
 An example of a Data Master file with a dissimilarity two-way attribute `dist` is the file `phylogeny/data/tree4.dm`:
 
@@ -132,3 +132,46 @@ Where<br>
 * ``<new line>`` is a new line character
 * ``<space>`` is a space, tab or ``<new line>``
 * ``<natural>`` is a non-negative integer
+
+# Converters
+
+attr2_2attr1
+
+attr2_2pairs
+
+pairs2Boolean
+
+pairs2attr2
+
+sim2dist
+
+cols2dm.sh
+
+pairs2dm.sh  
+
+partial2dm.sh
+
+# General operations
+
+dm2objs
+
+dm2space
+
+dm2subset
+
+dm_merge
+
+printDataset
+
+# Attribute transformation
+
+attr2log
+
+attr2power
+
+char2attr
+
+attr2_2power
+
+attr2_multiply
+
