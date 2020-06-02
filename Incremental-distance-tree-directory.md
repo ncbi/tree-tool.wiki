@@ -11,7 +11,7 @@ which contains the following files and subdirectories:<br>
     * `version`: version number of the files;
     * `tree`: distance tree in an internal format;
     * `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
-    * `new/`: directory containing the names of new objects to be added to the tree and to be removed from this directory, the reservoir of objects;
+    * `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and to be removed from this directory, the reservoir of objects;
     * `outlier_genogroup`: optional file with genogroup outliers;
     * `runlog`: start times of the incrementations;
     * `phen/`: directory with "phenotype" attributes of objects`
