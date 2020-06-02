@@ -11,10 +11,10 @@ which contains the following files and subdirectories:<br>
     * `version`: version number of the files;
     * `tree`: distance tree in an internal format;
     * `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
-    * `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and to be removed from this directory, the reservoir of objects;
+    * `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and then to be removed from this directory, the reservoir of objects;
     * `outlier_genogroup`: optional file with genogroup outliers;
     * `runlog`: start times of the incrementations;
-    * `phen/`: directory with "phenotype" attributes of objects`
+    * `phen/`: directory with "phenotype" attributes of objects;
     * `phen_large`: 0 or 1; 1 means that the files in the `phen/` directory are grouped into subdirectories named `file2hash(<file name>)`;
     * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
     * `finished`: empty file created if the iterations of the incremental tree building are finished;
