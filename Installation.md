@@ -16,7 +16,7 @@ To install the code in a current directory:
     $ ./dm_test.sh 1
     # Check that the last printed line is "SUCCESS!"
     $ cd ../phylogeny
-    3 Time: ~30 min. on a 1200 MHz computer
+    3 Time: ~50 min. on a 1200 MHz computer
     $ ./distTree_test.sh go
     # Check that the last printed line is "SUCCESS!"
 
