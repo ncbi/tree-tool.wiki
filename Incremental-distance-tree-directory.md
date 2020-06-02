@@ -37,7 +37,7 @@ Update genogroup information in the database, find genogroup outliers and print 
         * output log file for error messages
     * `request_closest.sh`: find approximately closest objects which are in the tree for an input object.<br>
        Parameter: _input_obj_name_;<br>
-       Printed output: file with 100 lines where each line has format: _found_obj_name input_obj_name_ ;
+       Printed output: file with 100 lines where each line has format: _found_obj_name input_obj_name_;
     * `qc.sh`: quality control: check whether the tree in the incremental distance tree directory and the subdirectory `new/` match the database;
 * Temporary files created and deleted by `distTree_inc.sh`.
 
