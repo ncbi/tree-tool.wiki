@@ -1,0 +1,1 @@
+Dissimilarities between objects are input data needed for building a distance tree.
