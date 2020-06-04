@@ -1,4 +1,4 @@
-Dissimilarities between objects are input data needed for building a distance tree.
+Dissimilarities between objects are input data for a distance tree building.
 
 ### `combine_dissims.sh`
 
