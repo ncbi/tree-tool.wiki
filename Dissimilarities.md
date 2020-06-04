@@ -7,3 +7,5 @@ Dissimilarities between objects are input data needed for building a distance tr
 ### `dna_pair2dissim`
 
 ### `hash_request2dissim`
+
+### `prots_pair2dissim`
