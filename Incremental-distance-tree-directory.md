@@ -36,11 +36,11 @@ Update genogroup information in the database, find genogroup outliers and print 
         * output file where each line has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
         * output log file for error messages
 
-       This script will be invoked in parallel.
+       This script is invoked in parallel.
     * `request_closest.sh`: find approximately 100 closest objects which are in the tree for an input object.<br>
        Parameter: _input_obj_name_;<br>
        Printed output: file with 100 lines where each line has format: _found_obj_name_;<br>
-       This script will be invoked in parallel.
+       This script is invoked in parallel.
     * `qc.sh`: quality control: check whether the `tree` file, the subdirectory `new/` and the database agree.<br>
        One dummy parameter "go".
 * Temporary files created and deleted by `distTree_inc.sh`.
