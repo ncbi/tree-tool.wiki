@@ -34,7 +34,7 @@ Update genogroup information in the database, find genogroup outliers and print 
        Parameters:<br>
         * input file of pairs of objects where each line has format: _obj_name1 obj_name2_
         * output file where each line has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
-        * output log file for error messages
+        * output log file for error messages. These files are created in the temporary directories `search/` and `dr.out/`.
 
        This script is invoked in parallel.
     * `request_closest.sh`: find approximately 100 closest objects which are in the tree for an input object.<br>
