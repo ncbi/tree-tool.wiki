@@ -20,10 +20,6 @@ e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
 
 ### `$DT/phylogeny/distTree_inc.sh`
 Incremental distance tree building.<br>
-The second parameter:
-* 0: skip adding new objects and do only the final optimization;
-* 1: leave the objects of the last incomplete iteration unprocessed;
-* 2: process all reservoir objects completely.
 
 ### `$DT/phylogeny/distTree_inc_delete.sh`
 Delete a list of objects from the tree in an incremental distance tree directory.
