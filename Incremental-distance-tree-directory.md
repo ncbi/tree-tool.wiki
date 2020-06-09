@@ -22,7 +22,8 @@ which contains the following files and subdirectories:<br>
     * `stop`: `distTree_inc.sh` must stop; 
     * `skip`: incrementations must be skipped and the next steps must start; 
 * Scripts for specific operations which act like virtual procedures in object-oriented programming.<br>
-The information on which object of the reservoir is an outlier, in the tree or yet unprocessed is stored in a "database" which most conveniently can be a relational database. The database also stores the genogroup partitioning of the objects. The code for database interaction is not provided.
+The information on which object of the reservoir is an outlier, in the tree or yet unprocessed is stored in a "database" which most conveniently can be a relational database. The database also stores the genogroup partitioning of the objects. The code for database interaction is not provided.<br>
+Scripts should finish with exit code 0.
     * `genogroup2db.sh`: input is file `genogroup_table`; output is file `outlier-genogroup`.<br> 
 Update genogroup information in the database, find genogroup outliers and print them in `outlier-genogroup`;
     * `objects_in_tree.sh`: Tell the database whether a list of objects is or is not in the tree.<br>
