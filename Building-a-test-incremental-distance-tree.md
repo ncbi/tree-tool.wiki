@@ -30,7 +30,6 @@ Create a random subset of 100 genomes for the initial tree, `subset.list`, and c
 
     $ ls hash | sort -R | head -100 | sort > subset.list
     $ $DT/phylogeny/distTree_inc_complete.sh inc subset.list 0
-    $ rm data.dm
 
 ### Create the list of new objects `new.list`
 
@@ -42,12 +41,12 @@ Create a random subset of 100 genomes for the initial tree, `subset.list`, and c
 
     $ $DT/trav new.list "touch inc/new/%f"
     $ $DT/phylogeny/distTree_inc.sh inc 1
-    $ rm leaf_errors.*
 
 To add more objects, create a new list `new.list` and repeat the above commands.
 
 ### Show the status of the incremental distance tree
-This command can be executed to get the status of tree building.
+This command can be executed to get the status of tree building.<br>
+It can be executed while `distTree_inc.sh` is running.
 
     $ $DT/phylogeny/distTree_inc_status.sh inc 5
 
