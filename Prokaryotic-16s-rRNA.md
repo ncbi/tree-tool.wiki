@@ -4,9 +4,16 @@ Create a directory `seq/` containing prokaryotic 16S rRNA sequences in FASTA for
 Each sequence must be in a separate file.<br>
 The name of a file must be the same as the identifier of the sequence in the FASTA header.
 
+An example of 120 sequences is provided:
+
+    cp $DT/phylogeny/inc/marker/bacteria/seq.fa .
+    mkdir seq
+    $DT/genetics/splitFastaDna seq.fa seq
+    rm seq.fa
+
 Create the incremental distance tree directory `inc/` with empty parameters:
 
-    distTree_inc_init.sh inc 0 "" 0 NAN NAN "" 0
+    $DT/phylogeny/distTree_inc_init.sh inc 0 "" 0 NAN NAN "" 0
 
 Copy the parameters and scripts:
 
