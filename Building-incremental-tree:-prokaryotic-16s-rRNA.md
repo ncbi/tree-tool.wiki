@@ -89,7 +89,7 @@ Transfer the objects in `new.list` to `inc/new/`:
 
     $DT/trav new.list "touch inc/new/%f"
  
-On a computer with large memory:
+Run on a computer with large memory:
 
     $DT/phylogeny/distTree_inc.sh inc 1
     # Time: adding ~300 objects/hour
