@@ -5,7 +5,7 @@ These instructions will set up the same software as is used by NCBI to build the
 ### Dependencies
 NCBI BLAST - commands `blastn`, `makeblastdb` should run.
 
-### Getting sequences
+### Get sequences
 
 Create a directory `seq/` containing prokaryotic 16S rRNA sequences in FASTA format.<br>
 The sequences should be filtered for quality.<br>
