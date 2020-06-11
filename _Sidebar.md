@@ -10,8 +10,7 @@
 * Incremental distance tree
   * [Incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory)
   * [Incremental distance tree tools](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-tools)
-  * [Building a test incremental distance tree](https://github.com/vbrover/dm/wiki/Building-a-test-incremental-
-distance-tree)
+  * [Building a test incremental distance tree](https://github.com/vbrover/dm/wiki/Building-a-test-incremental-distance-tree)
   * Biological examples
     * [Prokaryotic 16S rRNA](https://github.com/vbrover/dm/wiki/prok-16S)
 * [Dissimilarities](https://github.com/vbrover/dm/wiki/Dissimilarities)
