@@ -26,6 +26,16 @@ Copy the parameters and scripts:
 
 Test `inc/request2dissim.sh`
 
+    echo "NG_042882.1  NR_029336.2" >  req
+    echo "NR_024765.1  NR_029339.1" >> req
+    inc/request2dissim.sh req out log
+
+    $ cat out
+    NG_042882.1	NR_029336.2	1.228220e+01
+    NR_024765.1	NR_029339.1	6.421650e+00
+    $ ls log
+    ls: cannot access 'log': No such file or directory
+
 Create a list of objects for the initial tree: `start.list`
 
     distTree_inc_complete.sh inc start.list 1
