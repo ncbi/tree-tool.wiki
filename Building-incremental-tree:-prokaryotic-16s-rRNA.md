@@ -21,7 +21,7 @@ An example of 120 sequences is provided:
 
 The 2nd parameter, 10000, disables the grid engine for the below invocations.
 
-### Copy parameter files and scripts into `inc/`
+Copy parameter files and scripts into `inc/`:
 
     cp $DT/phylogeny/inc/marker/bacteria/dissim_boundary   inc/
     cp $DT/phylogeny/inc/marker/bacteria/genogroup_barrier inc/
