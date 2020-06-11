@@ -50,7 +50,7 @@ It can be executed while `distTree_inc.sh` is running.
 
     $DT/phylogeny/distTree_inc_status.sh inc 5
 
-### Create the tree in the Newick format
+### Convert the tree to the Newick format
 
     $DT/phylogeny/printDistTree inc/tree -order > tree.nw
   
