@@ -13,7 +13,7 @@ Compile all executables in `$DT/`:
     ./make.sh
 
 ### Testing
-Running time is much larger than usual due to extra checks.<br>
+Slow due to extra checks.<br>
 Each test should print "SUCCESS!" at the end.
 
     cd $DT/dm
