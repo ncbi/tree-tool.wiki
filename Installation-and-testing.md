@@ -17,9 +17,10 @@ Run time will be much larger than usual due to extra checks.<br>
 Each test should print "SUCCESS!" at the end.
 
     cd $DT/dm
-    # Time: ~1 min.
     ./dm_test.sh 1
+    # Time: ~1 min.
 
+    cd $DT/phylogeny
+    ./distTree_test.sh go
     # Time: ~50 min. on a 1200 MHz computer
-    $DT/phylogeny/distTree_test.sh go
 
