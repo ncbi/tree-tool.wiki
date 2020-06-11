@@ -64,6 +64,9 @@ Build an initial tree for 100 sequences:
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
     # Time: 4 min. for 100 objects
 
+A Data Master format file `data.dm` is created.<br>
+This file contains a two-way attribute "dissim" - dissimilarity matrix computed by `inc/request2dissim.sh`.
+
 ### Test `inc/request_closest.sh`
 
     inc/request_closest.sh NR_024706.1
@@ -91,6 +94,10 @@ On a computer with large memory:
     $DT/phylogeny/distTree_inc.sh inc 1
     # Time: adding ~300 objects/hour
 
+A Data Master format file `leaf_errors.dm` is created.<br>
+This file contains two attributes defined on objects:
+* "leaf_error": normalized object criterion, which theoretically has a standard normal distribution;
+* "deformation": relative object deformation, which theoretically has the distribution of a maximum of 100 chi^2 with 1 degree of freedom (if the tree has 100 objects).
 
-
+These attributes identify outlier objects.
 
