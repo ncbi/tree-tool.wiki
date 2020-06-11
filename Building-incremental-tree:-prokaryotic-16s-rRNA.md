@@ -70,7 +70,7 @@ Build the initial tree for 100 sequences:
 Should print a list of 100 identifiers.
 
 ### Build the tree incrementally from the initial tree
-Create a list of objects to add to the tree incrementally: `new.list`:
+Create a list of objects `new.list` to add to the tree incrementally:
 
     ls seq > seq.list
     $DT/setMinus seq.list start.list > new.list
