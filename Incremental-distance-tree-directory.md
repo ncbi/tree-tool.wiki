@@ -1,50 +1,57 @@
 The data produced by incremental distance tree building must persist.<br>
 It is stored in a specifically organized directory, referred to as an _incremental distance tree directory_, 
-which contains the following files and subdirectories:<br>
-* Constant files with parameters:
-  * `grid_min`: Min. number of dissimilarity requests to be processed on a grid, > 0;
-  * `variance`: parameters to be placed after `makeDistTree -variance`.<br> For example, to implement the variance function L^4.5 this file must contain: `pow -variance_power 4.5`;
-  * `hybridness_min`: Min. hybridness, > 1, or 0 meaning no hybrids identification;
-  * `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
-  * `genogroup_barrier`: Dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
-* Updatable files and directories:<br>
-    * `version`: version number of the files;
-    * `tree`: distance tree in an internal format;
-    * `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
-    * `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and then to be removed from this directory, the reservoir of objects;
-    * `outlier_genogroup`: optional file with genogroup outliers;
-    * `runlog`: start times of the incrementations;
-    * `phen/`: directory with "phenotype" attributes of objects;
-    * `phen_large`: 0 or 1; 1 means that the files in the `phen/` directory are grouped into subdirectories named `file2hash <file name>`;
-    * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
-    * `finished`: empty file created if the iterations of the incremental tree building are finished;
-* Optional empty files created manually acting as Boolean flags. The presence of these files controls the work of `distTree_inc.sh`:
-    * `stop`: `distTree_inc.sh` must stop; 
-    * `skip`: incrementations must be skipped and the next steps must start; 
-* Scripts for specific operations which act like virtual procedures in object-oriented programming.<br>
-The information on which object of the reservoir is an outlier, in the tree or yet unprocessed is stored in a "database" which most conveniently can be a relational database. The database also stores the genogroup partitioning of the objects. The code for database interaction is not provided.<br>
-Scripts should finish with exit code 0.
-    * `genogroup2db.sh`: input is file `genogroup_table`; output is file `outlier-genogroup`.<br> 
-Update genogroup information in the database, find genogroup outliers and print them in `outlier-genogroup`;
-    * `objects_in_tree.sh`: Tell the database whether a list of objects is or is not in the tree.<br>
-       Parameters:<br>
-        * list of objects
-        * in_tree: 0/1
-    * `outlier2db.sh`
-    * `request2dissim.sh`: Compute dissimilarities for requested pairs of objects.<br>
-       Parameters:<br>
-        * input file of pairs of objects where each line has format: _obj_name1 obj_name2_
-        * output file where each line has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
-        * output log file for error messages. These files are created in the temporary directories `search/` and `dr.out/`.
+which contains the following files and subdirectories.<br>
 
-       This script is invoked in parallel.
-    * `request_closest.sh`: find approximately 100 closest objects which are in the tree for an input object.<br>
-       Parameter: _input_obj_name_;<br>
-       Printed output: file with 100 lines where each line has format: _found_obj_name_;<br>
-       This script is invoked in parallel.
-    * `qc.sh`: quality control: check whether the `tree` file, the subdirectory `new/` and the database agree.<br>
-       One dummy parameter "go".
-* Temporary files created and deleted by `distTree_inc.sh`.
+### Constant files with parameters:
+* `grid_min`: Min. number of dissimilarity requests to be processed on a grid, > 0;
+* `variance`: parameters to be placed after `makeDistTree -variance`.<br> For example, to implement the variance function L^4.5 this file must contain: `pow -variance_power 4.5`;
+* `hybridness_min`: Min. hybridness, > 1, or 0 meaning no hybrids identification;
+* `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
+* `genogroup_barrier`: Dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
+
+### Updatable files and directories:<br>
+* `version`: version number of the files;
+* `tree`: distance tree in an internal format;
+* `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
+* `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and then to be removed from this directory, the reservoir of objects;
+* `outlier_genogroup`: optional file with genogroup outliers;
+* `runlog`: start times of the incrementations;
+* `phen/`: directory with "phenotype" attributes of objects;
+* `phen_large`: 0 or 1; 1 means that the files in the `phen/` directory are grouped into subdirectories named `file2hash <file name>`;
+* `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
+* `finished`: empty file created if the iterations of the incremental tree building are finished;
+
+### Optional empty files created manually acting as Boolean flags. 
+The presence of these files controls the work of `distTree_inc.sh`:
+* `stop`: `distTree_inc.sh` must stop; 
+* `skip`: incrementations must be skipped and the next steps must start; 
+
+#### Scripts for specific operations
+These scripts act like virtual procedures in object-oriented programming.<br>
+The information on which object of the reservoir is an outlier, in the tree or yet unprocessed is stored in a "database" which most conveniently can be a relational database. The database also stores the genogroup partitioning of the objects. The code for database interaction is not provided.<br>
+Scripts should finish with exit code 0.<br>
+* `genogroup2db.sh`: input is file `genogroup_table`; output is file `outlier-genogroup`.<br> 
+Update genogroup information in the database, find genogroup outliers and print them in `outlier-genogroup`;
+* `objects_in_tree.sh`: Tell the database whether a list of objects is or is not in the tree.<br>
+   Parameters:<br>
+    * list of objects
+    * in_tree: 0/1
+* `outlier2db.sh`
+* `request2dissim.sh`: Compute dissimilarities for requested pairs of objects.<br>
+   Parameters:<br>
+    * input file of pairs of objects where each line has format: _obj_name1 obj_name2_
+    * output file where each line has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
+    * output log file for error messages. These files are created in the temporary directories `search/` and `dr.out/`.
+
+   This script is invoked in parallel.
+* `request_closest.sh`: find approximately 100 closest objects which are in the tree for an input object.<br>
+   Parameter: _input_obj_name_;<br>
+   Printed output: file with 100 lines where each line has format: _found_obj_name_;<br>
+   This script is invoked in parallel.
+* `qc.sh`: quality control: check whether the `tree` file, the subdirectory `new/` and the database agree.<br>
+   One dummy parameter "go".
+
+### Temporary files created and deleted by `distTree_inc.sh`.
 
 
 
