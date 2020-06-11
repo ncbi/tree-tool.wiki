@@ -1,4 +1,7 @@
-**Dependencies:** NCBI BLAST.
+### Dependencies
+NCBI BLAST - commands `blastn`, `makeblastdb` should run.
+
+### Getting sequences
 
 Create a directory `seq/` containing prokaryotic 16S rRNA sequences in FASTA format.<br>
 Each sequence must be in a separate file.<br>
@@ -11,11 +14,11 @@ An example of 120 sequences is provided:
     $DT/genetics/splitFastaDna seq.fa seq
     rm seq.fa
 
-Create the incremental distance tree directory `inc/` with empty parameters:
+### Create the incremental distance tree directory `inc/` with empty parameters
 
     $DT/phylogeny/distTree_inc_init.sh inc 1000 "" 0 NAN NAN "" 0
 
-Copy the parameters and scripts:
+### Copy the parameters and scripts into `inc/`
 
     cp $DT/phylogeny/inc/marker/bacteria/dissim_boundary   inc/
     cp $DT/phylogeny/inc/marker/bacteria/genogroup_barrier inc/
@@ -24,24 +27,28 @@ Copy the parameters and scripts:
     cp $DT/phylogeny/inc/marker/bacteria/variance          inc/
     cp $DT/phylogeny/inc/marker/bacteria/*.sh              inc/
 
-Test `inc/request2dissim.sh`
+### Test `inc/request2dissim.sh`
 
     echo "NG_042882.1  NR_029336.2" >  req
     echo "NR_024765.1  NR_029339.1" >> req
     inc/request2dissim.sh req out log
 
+The result shoudlbe
+
+    $ echo $?
+    0
     $ cat out
     NG_042882.1	NR_029336.2	1.228220e+01
     NR_024765.1	NR_029339.1	6.421650e+00
     $ ls log
     ls: cannot access 'log': No such file or directory
 
-Create a list of objects for the initial tree: `start.list`
+### Create a list of objects for the initial tree: `start.list`
 
     distTree_inc_complete.sh inc start.list 1
     # Time: 8 min. for 1000 objects
 
-Test `inc/request_closest.sh`
+#### Test `inc/request_closest.sh`
 
 Create a list of objects to add to the tree incrementally: `new.list`
 
