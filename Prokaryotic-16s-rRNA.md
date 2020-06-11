@@ -13,7 +13,7 @@ An example of 120 sequences is provided:
 
 Create the incremental distance tree directory `inc/` with empty parameters:
 
-    $DT/phylogeny/distTree_inc_init.sh inc 0 "" 0 NAN NAN "" 0
+    $DT/phylogeny/distTree_inc_init.sh inc 1000 "" 0 NAN NAN "" 0
 
 Copy the parameters and scripts:
 
