@@ -34,6 +34,7 @@ Copy parameter files and scripts into `inc/`:
     cp $DT/phylogeny/inc/marker/bacteria/*.sh              inc/
 
 ### Test `inc/request2dissim.sh`
+Identifiers from the example data are used.
 
     echo "NR_024706.1  NR_028658.1" >  req
     echo "NR_024832.1  NR_028765.1" >> req
@@ -72,6 +73,7 @@ On finishing, a Data Master format file `data.dm` is created.<br>
 This file contains a two-way attribute "dissim" - dissimilarity matrix computed by `inc/request2dissim.sh`.
 
 ### Test `inc/request_closest.sh`
+An identifier from the example data is used.
 
     inc/request_closest.sh NR_024706.1
 
