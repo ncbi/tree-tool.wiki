@@ -16,13 +16,12 @@ An example of 120 sequences is provided:
 
 ### Create the incremental distance tree directory `inc/` with empty parameters
 
-    $DT/phylogeny/distTree_inc_init.sh inc 1000 "" 0 NAN NAN "" 0
+    $DT/phylogeny/distTree_inc_init.sh inc 10000 "" 0 NAN NAN "" 0
 
 ### Copy the parameters and scripts into `inc/`
 
     cp $DT/phylogeny/inc/marker/bacteria/dissim_boundary   inc/
     cp $DT/phylogeny/inc/marker/bacteria/genogroup_barrier inc/
-    cp $DT/phylogeny/inc/marker/bacteria/grid_min          inc/
     cp $DT/phylogeny/inc/marker/bacteria/hybridness_min    inc/
     cp $DT/phylogeny/inc/marker/bacteria/variance          inc/
     cp $DT/phylogeny/inc/marker/bacteria/*.sh              inc/
@@ -33,7 +32,7 @@ An example of 120 sequences is provided:
     echo "NR_024765.1  NR_029339.1" >> req
     inc/request2dissim.sh req out log
 
-The result shoudlbe
+The result should be:
 
     $ echo $?
     0
@@ -43,12 +42,23 @@ The result shoudlbe
     $ ls log
     ls: cannot access 'log': No such file or directory
 
-### Create a list of objects for the initial tree: `start.list`
+The file `log` does not exist because `inc/request2dissim.sh` finished successfully.<br>
+Otherwise `log` would have contained error messages.
 
-    distTree_inc_complete.sh inc start.list 1
-    # Time: 8 min. for 1000 objects
+### Build initial tree
+Create a list of objects for the initial tree: `start.list`:
 
-#### Test `inc/request_closest.sh`
+    ls seq | sort -R | head -100 | sort > start.list
+
+Save `inc/` just in case:
+
+    cp -r inc inc1
+
+Build the initial tree:
+
+    $DT/phylogeny/distTree_inc_complete.sh inc start.list
+
+### Test `inc/request_closest.sh`
 
 Create a list of objects to add to the tree incrementally: `new.list`
 
