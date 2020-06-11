@@ -1,0 +1,24 @@
+### Installation
+Create the directory `dm/` in the current directory and copy all source files into it.
+
+    git clone https://github.com/vbrover/dm.git
+
+Remember the directory in the environment variable `$DT`:
+
+    DT=$PWD/dm
+
+Compile all executables in `$DT/`:
+
+    cd $DT
+    ./make.sh
+
+### Testing
+Run time will be much larger than usual due to extra checks.<br>
+Each test should print "SUCCESS!" at the end.
+
+    # Time: ~1 min.
+    $DT/dm/dm_test.sh 1
+
+    # Time: ~50 min. on a 1200 MHz computer
+    $DT/phylogeny/distTree_test.sh go
+
