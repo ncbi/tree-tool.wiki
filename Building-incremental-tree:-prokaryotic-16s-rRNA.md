@@ -4,6 +4,7 @@ NCBI BLAST - commands `blastn`, `makeblastdb` should run.
 ### Getting sequences
 
 Create a directory `seq/` containing prokaryotic 16S rRNA sequences in FASTA format.<br>
+The sequences should be filtered for quality.<br>
 Each sequence must be in a separate file.<br>
 The name of a file must be the same as the identifier of the sequence in the FASTA header.
 
@@ -14,7 +15,7 @@ An example of 120 sequences is provided:
     $DT/genetics/splitFastaDna 16S.fa seq
     rm 16S.fa
 
-### Create the incremental distance tree directory `inc/`
+### Create an incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init.sh inc 10000 "" 0 NAN NAN "" 0
 
@@ -49,7 +50,7 @@ Otherwise `log` would have contained error messages.
 
     rm req out
 
-### Build initial tree
+### Build an initial tree
 Create a list of objects for the initial tree: `start.list`:
 
     ls seq | sort -R | head -100 | sort > start.list
@@ -58,7 +59,7 @@ Save `inc/` just in case:
 
     cp -r inc inc1
 
-Build the initial tree for 100 sequences:
+Build an initial tree for 100 sequences:
 
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
     # Time: 4 min. for 100 objects
@@ -69,7 +70,7 @@ Build the initial tree for 100 sequences:
 
 Should print a list of 100 identifiers.
 
-### Build the tree incrementally from the initial tree
+### Build a tree incrementally from the initial tree
 Create a list of objects `new.list` to add to the tree incrementally:
 
     ls seq > seq.list
