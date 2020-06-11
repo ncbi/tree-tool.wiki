@@ -61,21 +61,33 @@ Save `inc/` just in case:
 Build the initial tree for 100 sequences:
 
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
+    # Time: 4 min.
 
 ### Test `inc/request_closest.sh`
 
-    inc/request_closest.sh NG_042882.1 
+    inc/request_closest.sh NR_024706.1
 
-Should print a list of 99 identifiers.
+Should print a list of 100 identifiers.
 
-### Create a list of objects to add to the tree incrementally: `new.list`
+### Build the tree incrementally from the initial tree
+Create a list of objects to add to the tree incrementally: `new.list`:
 
-    trav new.list "touch inc/new/%f"
+    ls seq > seq.list
+    $DT/setMinus seq.list start.list > new.list
+    rm seq.list
+
+Save `inc/` just in case:
+
+    rm -rf inc1
+    cp -r inc inc1
+
+Transfer the objects in `new.list` to `inc/new/`:
+
+    $DT/trav new.list "touch inc/new/%f"
  
-Build the tree incrementally from the initial tree.<br>
-Use a computer with large memory.
+On a computer with large memory:
 
-    distTree_inc.sh inc 1
+    $DT/phylogeny/distTree_inc.sh inc 1
     # Time: adding ~300 objects/hour
 
 
