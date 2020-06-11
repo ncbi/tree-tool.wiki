@@ -29,7 +29,7 @@ Get the protein hash codes of 120 genomes which are needed for `inc/request2diss
 Create a random subset of 100 genomes for the initial tree, `subset.list`, and create a tree for them.
 
     ls hash | sort -R | head -100 | sort > subset.list
-    $DT/phylogeny/distTree_inc_complete.sh inc subset.list 0
+    $DT/phylogeny/distTree_inc_complete.sh inc subset.list
 
 ### Create the list of new objects `new.list`
 
