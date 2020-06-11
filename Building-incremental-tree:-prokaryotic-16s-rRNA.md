@@ -19,7 +19,7 @@ An example of 120 sequences is provided:
 
     $DT/phylogeny/distTree_inc_init.sh inc 10000 "" 0 NAN NAN "" 0
 
-The 2nd parameter, 10000, disables the grid engine for the below invocations.
+The 2nd parameter, 10000, disables the grid engine for the example 120 sequences.
 
 Copy parameter files and scripts into `inc/`:
 
