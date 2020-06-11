@@ -71,7 +71,7 @@ This file contains a two-way attribute "dissim" - dissimilarity matrix computed 
 
     inc/request_closest.sh NR_024706.1
 
-Should print a list of 100 identifiers.
+A list of 100 identifiers should be printed.
 
 ### Build a tree incrementally from the initial tree
 Create a list of objects `new.list` to add to the tree incrementally:
