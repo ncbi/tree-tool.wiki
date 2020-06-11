@@ -1,6 +1,6 @@
 These instructions will set up the same software as is used by NCBI to build the prokaryotic 16S rRNA phylogenetic tree _with 2 caveats_:
 - the software will use the grid engine if the number of objects in the tree is large;
-- at NCBI an SQL Server database is used which reflects the status of each object: in tree, not yet in tree, outlier type.
+- at NCBI an SQL Server database is used to reflect the status of each object: in tree, not yet in tree, outlier type.
 
 ### Dependencies
 NCBI BLAST - commands `blastn`, `makeblastdb` should run.
