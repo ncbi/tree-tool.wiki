@@ -99,5 +99,5 @@ This file contains two attributes defined on objects:
 * "leaf_error": normalized object criterion, which theoretically has a standard normal distribution;
 * "deformation": relative object deformation, which theoretically has the distribution of a maximum of 100 chi^2 with 1 degree of freedom (if the tree has 100 objects).
 
-These attributes identify outlier objects.
+Large values of these attributes identify outlier objects.
 
