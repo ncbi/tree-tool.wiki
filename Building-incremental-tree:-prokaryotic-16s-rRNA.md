@@ -61,7 +61,7 @@ Save `inc/` just in case:
 Build the initial tree for 100 sequences:
 
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
-    # Time: 4 min.
+    # Time: 4 min. for 100 objects
 
 ### Test `inc/request_closest.sh`
 
