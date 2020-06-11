@@ -18,6 +18,8 @@ An example of 120 sequences is provided:
 
     $DT/phylogeny/distTree_inc_init.sh inc 10000 "" 0 NAN NAN "" 0
 
+The 2nd parameter, 10000, disables the grid engine for this test.
+
 ### Copy the parameters and scripts into `inc/`
 
     cp $DT/phylogeny/inc/marker/bacteria/dissim_boundary   inc/
@@ -54,13 +56,17 @@ Save `inc/` just in case:
 
     cp -r inc inc1
 
-Build the initial tree:
+Build the initial tree for 100 sequences:
 
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
 
 ### Test `inc/request_closest.sh`
 
-Create a list of objects to add to the tree incrementally: `new.list`
+    inc/request_closest.sh NG_042882.1 
+
+Should print a list of 99 identifiers.
+
+### Create a list of objects to add to the tree incrementally: `new.list`
 
     trav new.list "touch inc/new/%f"
  
