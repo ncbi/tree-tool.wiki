@@ -9,18 +9,18 @@ The name of a file must be the same as the identifier of the sequence in the FAS
 
 An example of 120 sequences is provided:
 
-    cp $DT/phylogeny/inc/marker/bacteria/seq.fa .
+    cp $DT/phylogeny/data/16S.fa .
     mkdir seq
-    $DT/genetics/splitFastaDna seq.fa seq
-    rm seq.fa
+    $DT/genetics/splitFastaDna 16S.fa seq
+    rm 16S.fa
 
-### Create the incremental distance tree directory `inc/` with empty parameters
+### Create the incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init.sh inc 10000 "" 0 NAN NAN "" 0
 
-The 2nd parameter, 10000, disables the grid engine for this test.
+The 2nd parameter, 10000, disables the grid engine for the below invocations.
 
-### Copy the parameters and scripts into `inc/`
+### Copy parameter files and scripts into `inc/`
 
     cp $DT/phylogeny/inc/marker/bacteria/dissim_boundary   inc/
     cp $DT/phylogeny/inc/marker/bacteria/genogroup_barrier inc/
@@ -30,8 +30,8 @@ The 2nd parameter, 10000, disables the grid engine for this test.
 
 ### Test `inc/request2dissim.sh`
 
-    echo "NG_042882.1  NR_029336.2" >  req
-    echo "NR_024765.1  NR_029339.1" >> req
+    echo "NR_024706.1  NR_028658.1" >  req
+    echo "NR_024832.1  NR_028765.1" >> req
     inc/request2dissim.sh req out log
 
 The result should be:
@@ -39,13 +39,15 @@ The result should be:
     $ echo $?
     0
     $ cat out
-    NG_042882.1	NR_029336.2	1.228220e+01
-    NR_024765.1	NR_029339.1	6.421650e+00
+    NR_024706.1	NR_028658.1	1.083605e+01
+    NR_024832.1	NR_028765.1	5.060750e+00
     $ ls log
     ls: cannot access 'log': No such file or directory
 
 The file `log` does not exist because `inc/request2dissim.sh` finished successfully.<br>
 Otherwise `log` would have contained error messages.
+
+    rm req out
 
 ### Build initial tree
 Create a list of objects for the initial tree: `start.list`:
