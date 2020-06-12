@@ -12,6 +12,8 @@ Compile all executables in `$DT/`:
     cd $DT
     ./make.sh
 
+The last printed line must be "SUCCESS!".
+
 ### Testing
 Slow due to extra checks.<br>
 Each test should print "SUCCESS!" at the end.
