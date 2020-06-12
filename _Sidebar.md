@@ -12,3 +12,4 @@
   * [Incremental distance tree tools](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-tools)
   * [Building incremental tree: Prokaryotic 16S rRNA](https://github.com/vbrover/dm/wiki/Building-incremental-tree:-Prokaryotic-16S-rRNA)
 * [Dissimilarities](https://github.com/vbrover/dm/wiki/Dissimilarities)
+* [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence)
