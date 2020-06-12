@@ -4,9 +4,10 @@ Dependencies:
 * `make`
 * `g++` of 2014 standard or higher
 * UNIX tools: `sed`, `awk`, `bc`, `sort`, `date`, `gzip`, `cut`, `grep`, `dirname`
-* UGE ver. 8.6.7 - for parallelization of `request_closest.sh` and `request2dissim.sh` in incremental tree building
+* UGE ver. 8.6.7 - for parallelization of `request_closest.sh` and `request2dissim.sh` 
 * NCBI BLAST - for `request_closest.sh` for sequences
 * SQL Server ver. 17.9.1 - for `request_closest.sh` for genomes
-* Prodigal - to prepare data for `request2dissim.sh` for genomes
+* Prodigal ver. 2.6.3 - to prepare data for `request2dissim.sh` for prokaryotic genomes
+* GeneMark-ES ver. 4.39 - to prepare data for `request2dissim.sh` for eukaryotic genomes
 * HMMER ver. 3.1b2 - to prepare data for `request2dissim.sh` for genomes
-* GeneMark
+
