@@ -73,7 +73,7 @@ An identifier from the example data is used.
 
     inc/request_closest.sh NR_024706.1
 
-A list of 100 identifiers should be printed.
+A list of 99 identifiers should be printed.
 
 ### Build a tree incrementally from the initial tree
 Create a list of objects `new.list` to add to the tree incrementally:
