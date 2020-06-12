@@ -22,7 +22,8 @@
 
 ### Convert a tree from an internal format to Newick without adding normalized object criterion to each leaf:
 
-    $DT/phylogeny/printDistTree  Enterobacteriaceae.tree  -order  -decimals 4 > Enterobacteriaceae.nw
+    $DT/phylogeny/printDistTree  Enterobacteriaceae.tree  -order  -decimals 4 \
+       > Enterobacteriaceae.nw
 
 ### Remove all objects from a tree `in.tree` which are not in the list `list`:
 
@@ -42,7 +43,8 @@ Compute complete matrix of pairwise dissimilarities and store them in a Data mas
 
 Make a tree:
 
-    $DT/phylogeny/makeDistTree  -data bla-A  -dissim_attr "cons"  -variance pow  -variance_power 2  -optimize  -output_tree bla-A.tree
+    $DT/phylogeny/makeDistTree  -data bla-A  -dissim_attr "cons"  -variance pow  -variance_power 2 \
+      -optimize  -output_tree bla-A.tree
 
 Use the same data to compute multi-dimensional sclailig:
 
