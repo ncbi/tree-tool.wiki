@@ -1,7 +1,5 @@
 The below commands will build an incremental distance tree in a current directory.<br>
-The variable ``$DT`` defined in the 
-[Installation](https://github.com/vbrover/dm/wiki/Installation)
- section will be used.
+The variable `$DT` defined in the Installation section will be used.
 
 ### Create the incremental distance tree directory `inc/`
 
