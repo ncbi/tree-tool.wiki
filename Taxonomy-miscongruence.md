@@ -59,6 +59,14 @@ Then this command will create two intersection trees and compute the taxonomy mi
 
 # Assigning taxonomic names to interior nodes
 Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
-Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree and create the file `gain_nodes`:
+Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree::
 
     $DT/phylogeny/tree2names.sh tree phen 0
+
+As a result a file `gain_nodes` is created, where each line has format<br>
+
+    <asm1>:<asm2> <taxonomic name>
+
+which means that `<txonomic name>` is gained at the least common ancestor of assemblies `<asm1>` and `<asm2>`.
+
+
