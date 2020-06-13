@@ -8,7 +8,7 @@
 * Incremental distance tree
   * [Incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory)
   * [Incremental distance tree tools](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-tools)
+* [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence)
 * Biological examples
   * [Class A beta-lactamases](https://github.com/vbrover/dm/wiki/Class-A-beta-lactamases)
   * [Prokaryotic 16S rRNA](https://github.com/vbrover/dm/wiki/Prokaryotic-16S-rRNA)
-* [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence)
