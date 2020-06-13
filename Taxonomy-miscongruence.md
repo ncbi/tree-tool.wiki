@@ -34,6 +34,8 @@ Create a directory `phen/` with encoded taxonomic lineages for each assembly:
     $DT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
        -C %QNCBI.tax2phen %2, 0%Q | grep -v '(return status = 0)' > phen/%1"
 
-Compute the taxonomy miscongruence:
+Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree:
 
     $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 qual
+
+The output line "# Non-monophyletic disagreements:" contains the taxonomy miscongruence.
