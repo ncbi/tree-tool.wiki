@@ -33,3 +33,7 @@ Create a directory `phen/` with encoded taxonomic lineages for each assembly:
     mkdir phen
     $DT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
        -C %QNCBI.tax2phen %2, 0%Q | grep -v '(return status = 0)' > phen/%1"
+
+Compute the taxonomy miscongruence:
+
+    $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 qual
