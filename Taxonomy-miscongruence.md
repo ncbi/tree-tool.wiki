@@ -13,9 +13,23 @@ A user must have DDL permissions in the database, including `create schema`.
 
 The tax_ids printed by this script have inconsistent taxonomic lineage.
 
-# Usage
+# Test
 This SQL command will print the encoded lineage for _Aquabacterium pictum_:
 
     EXEC NCBI.tax2phen 2315236, 0;
 
+# Computation of taxonomy miscongruence
 
+Suppose a tree file `tree` created by `makeDistTree` contains NCBI assemblies.<br>
+Let the file `genome.tab` contain two columns: assembly id and taxid:
+
+    $ head -3 genome.tab
+    3378    441960
+    6778    5762
+    7048    423536
+
+Create a directory `phen/` with encoded taxonomic lineages for each assembly:
+
+    mkdir phen
+    $DT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
+       -C %QEXEC NCBI.tax2phen %2, 0%Q | grep -v '(return status = 0)' > phen/%1"
