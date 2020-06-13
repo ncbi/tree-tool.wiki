@@ -38,10 +38,11 @@ Solve the maximum parsimony problem for each taxonomic class present in the asse
 
     $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 ""
 
-This example output line contains the taxonomy miscongruence, which is 19380:
+The screen output contains a line which looks like:
 
     # Non-monophyletic disagreements: 19380 (1.57) V !
 
+The number 19380 is the taxonomy miscongruence.<br>
 The symbol "V" means that lower values are better.<br>
 The symbol "!" which is the last on the line helps finding this line by `grep`.<br>
-The value 1.57 in parentheses equals 19380 divided over the number of assemblies in the tree.
+The value 1.57 in parentheses equals the taxonomy miscongruence divided over the number of assemblies in the tree.
