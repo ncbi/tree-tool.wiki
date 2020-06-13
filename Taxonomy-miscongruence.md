@@ -36,6 +36,12 @@ Create a directory `phen/` with encoded taxonomic lineages for each assembly:
 
 Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree:
 
-    $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 qual
+    $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 ""
 
-The output line "# Non-monophyletic disagreements:" contains the taxonomy miscongruence.
+This example output line contains the taxonomy miscongruence, which is 19380:
+
+    # Non-monophyletic disagreements: 19380 (1.57) V !
+
+The symbol "V" means that lower values are better.<br>
+The symbol "!" which is the last on the line helps finding this line by `grep`.<br>
+The value 1.57 in parentheses equals 19380 divided over the number of assemblies in the tree.
