@@ -1,6 +1,5 @@
 All incremental distance tree scripts start with `distTree_inc`.<br>
 The first parameter of these scripts is an incremental distance tree directory.<br>
-These tools use [distance tree](https://github.com/vbrover/dm/wiki/Distance-tree) tools.
 
 ### `$DT/phylogeny/distTree_inc_init.sh`
 Create an incremental distance tree directory with constant parameter files and empty scripts.
