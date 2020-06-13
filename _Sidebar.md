@@ -4,9 +4,7 @@
 * [Installation and testing](https://github.com/vbrover/dm/wiki/Installation-and-testing)
 * [Data Master](https://github.com/vbrover/dm/wiki/Data-Master)
 * [Distance tree tools](https://github.com/vbrover/dm/wiki/Distance-tree-tools)
-* Small distance tree
-  * [Examples of application of the small distance tree tools](https://github.com/vbrover/dm/wiki/Examples-of-application-of-the-general-distance-tree-tools)
-  * [Comparison with PAUP*](https://github.com/vbrover/dm/wiki/Comparison-with-PAUP)
+* [Comparison with PAUP*](https://github.com/vbrover/dm/wiki/Comparison-with-PAUP)
 * Incremental distance tree
   * [Incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory)
   * [Incremental distance tree tools](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-tools)
