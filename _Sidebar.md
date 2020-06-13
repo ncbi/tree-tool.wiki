@@ -1,7 +1,7 @@
 [Overview](https://github.com/vbrover/dm/wiki/Distance-tree-building-tools)
 
 * [Dependencies](https://github.com/vbrover/dm/wiki/Dependencies)
-* [Installation and testing](https://github.com/vbrover/dm/wiki/Installation-and-testing)
+* [Installation](https://github.com/vbrover/dm/wiki/Installation)
 * [Data Master](https://github.com/vbrover/dm/wiki/Data-Master)
 * [Dissimilarities](https://github.com/vbrover/dm/wiki/Dissimilarities)
 * [Distance tree](https://github.com/vbrover/dm/wiki/Distance-tree)
