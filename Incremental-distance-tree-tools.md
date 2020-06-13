@@ -2,10 +2,6 @@ All incremental distance tree scripts start with `distTree_inc`.<br>
 The first parameter of these scripts is an incremental distance tree directory.<br>
 These tools use general distance tree tools.
 
-For parallel computing the UGE 8.5.5 grid engine is used invoked by the `QSUB_5` shell variable defined in `$DT/bash_common.sh`.
-The scripts have been used with UGE version 8.5.5.
-However, the [test](https://github.com/vbrover/dm/wiki/Building-a-test-incremental-distance-tree) does not use UGE.
-
 ### `$DT/phylogeny/distTree_inc_init.sh`
 Create an incremental distance tree directory with constant parameter files and empty scripts.
 
