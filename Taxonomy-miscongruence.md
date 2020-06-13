@@ -46,3 +46,11 @@ The number 19380 is the taxonomy miscongruence.<br>
 The symbol "V" means that lower values are better.<br>
 The symbol "!" which is the last on the line helps finding this line by `grep`.<br>
 The value 1.57 in parentheses equals the taxonomy miscongruence divided over the number of assemblies in the tree.
+
+# Comparing two trees by taxonomy miscongruence
+
+Suppose there are two trees of assemblies stored in the files, `tree1` and `tree2`, created by `makeDistTree` or converted to the `makeDistTree` format.<br>
+And suppose the directory `phen/` contains encoded taxonomic lineages for the assemblies in these two trees - see the above section.<br>
+Then this command will create two intersection trees and compute the taxonomy miscongruence for each of them:
+
+    $DT/phylogeny/tree2_quality_phen.sh tree1 tree2 phen 0 ""
