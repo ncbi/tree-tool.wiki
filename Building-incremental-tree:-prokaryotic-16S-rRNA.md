@@ -17,17 +17,20 @@ An example of 120 sequences is provided:
 
 ### Create an incremental distance tree directory `inc/`
 
-    $DT/phylogeny/distTree_inc_init.sh inc 10000 "" 0 NAN NAN "" 0
-
-The 2nd parameter, 10000, disables the grid engine for the example 120 sequences.
+    $DT/phylogeny/distTree_inc_init.sh inc 1 "" 0 NAN NAN "" 0
 
 Copy parameter files and scripts into `inc/`:
 
+    cp $DT/phylogeny/inc/marker/bacteria/grid_min          inc/
     cp $DT/phylogeny/inc/marker/bacteria/dissim_boundary   inc/
     cp $DT/phylogeny/inc/marker/bacteria/genogroup_barrier inc/
     cp $DT/phylogeny/inc/marker/bacteria/hybridness_min    inc/
     cp $DT/phylogeny/inc/marker/bacteria/variance          inc/
     cp $DT/phylogeny/inc/marker/bacteria/*.sh              inc/
+
+If the Univa Grid Engine is not available then the 120 example sequences can be processed by disabling the grid engine by this command:
+
+    echo "10000" > inc/grid_min
 
 ### Test `inc/request2dissim.sh`
 Identifiers from the example data are used.
