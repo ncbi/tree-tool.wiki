@@ -1,5 +1,5 @@
 The data produced by incremental distance tree building must persist.<br>
-It is stored in a specifically organized directory, referred to as an _incremental distance tree directory_, 
+They is stored in a specifically organized directory, referred to as an _incremental distance tree directory_, 
 which contains the following files and subdirectories.<br>
 
 ### Files with parameters
