@@ -37,6 +37,19 @@ Main parameters:
 * `-output_tree` _tree_: create a tree file in internal format;
 * `-threads` _n_: use _n_ processor threads.
 
+#### Examples
+Create a tree using the Data Master file `$DT/phylogeny/data/Saccharomyces.dm`:
+
+    $DT/phylogeny/makeDistTree  -threads 3  -data $DT/phylogeny/data/Saccharomyces \
+       -variance linExp  -optimize  -subgraph_iter_max 2 \
+       -hybridness_min 1.2  -delete_hybrids Saccharomyces.hybrid  -dissim_boundary 0.675 \
+       -output_tree Saccharomyces.tree
+
+Remove all objects from a tree `in.tree` which are not in the list `list`:
+
+    $DT/phylogeny/makeDistTree  -input_tree in.tree  -keep list  -output_tree out.tree
+
+
 ### `$DT/phylogeny/tree2genogroup`
 Find genogroups in a tere given a distance threshold.<br>
 Main parameters:
@@ -46,9 +59,19 @@ Main parameters:
 * `-genogroups` _genogroups_: Output file with the names of the interior nodes which are genogroup roots;
 * `-genogroup_under_genogroup` _table_: Output file with lines: `<node1 LCA name> <node2 LCA name>`, where nodes belong to different genogroups, but node1 is a child of node2.
 
+
 ### `$DT/phylogeny/tree2obj.sh`
 Print the list of objects of a distance tree.<br>
 Parameter: Input distance tree made by `makeDistTree`.
+
+#### Example
+Optimize of an existing tree using a subset of dissimilarities with a change of dissimilarity variance:
+
+    $DT/phylogeny/tree2obj.sh Saccharomyces.tree > Saccharomyces.list
+    $DT/dm/dm2subset $DT/phylogeny/data/Saccharomyces Saccharomyces.list > subset.dm
+    $DT/phylogeny/makeDistTree  -threads 3  -input_tree Saccharomyces.tree -data subset 
+      -variance pow  -variance_power 3  -optimize  -subgraph_iter_max 2 
+
 
 ### `$DT/phylogeny/hybrid2list.sh`
 Extract the list of hybrid objects from the file _hybrid_triangles_ made by `makeDistTree` and print it.<br>
@@ -64,6 +87,18 @@ Main parameters:
 * `-format` { newick | itree (makeDistTree output) | ASNT (textual ASN.1) } : default = `newick`;
 * `-ext_name`: Extended leaf names for `newick`;
 * `-order`: Order subtrees by the number of leaves descending,
+
+#### Examples
+Convert a tree from an internal format to Newick adding normalized object criterion to each leaf:
+
+    $DT/phylogeny/printDistTree  -data data/Enterobacteriaceae  -dissim_attr Conservation \
+      -variance linExp  Enterobacteriaceae.tree  \
+      -order  -decimals 4  -ext_name > Enterobacteriaceae.nw
+
+Convert a tree from an internal format to Newick without adding normalized object criterion to each leaf:
+
+    $DT/phylogeny/printDistTree  Enterobacteriaceae.tree  -order  -decimals 4 \
+       > Enterobacteriaceae.nw
 
 ### `$DT/phylogeny/newick2tree`
 Convert a newick tree to the `makeDistTree` tree format.<br>
