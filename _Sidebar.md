@@ -4,7 +4,7 @@
 * [Installation and testing](https://github.com/vbrover/dm/wiki/Installation-and-testing)
 * [Data Master](https://github.com/vbrover/dm/wiki/Data-Master)
 * [Dissimilarities](https://github.com/vbrover/dm/wiki/Dissimilarities)
-* [Distance tree tools](https://github.com/vbrover/dm/wiki/Distance-tree-tools)
+* [Distance tree](https://github.com/vbrover/dm/wiki/Distance-tree)
 * Incremental distance tree
   * [Incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory)
   * [Incremental distance tree tools](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-tools)
