@@ -33,6 +33,8 @@ Create a directory `phen/` with encoded taxonomic lineages for each assembly:
     $DT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
        -C %QNCBI.tax2phen %2, 0%Q | grep -v '(return status = 0)' > phen/%1"
 
+This directory will be used in the below sections.
+
 # Computation of taxonomy miscongruence
 
 Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
