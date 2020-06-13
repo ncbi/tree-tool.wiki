@@ -2,7 +2,7 @@ Dependencies:
 * UNIX
 * `bash`
 * `make`
-* `g++` of 2014 standard or higher
+* `g++` of 2014 standard
 * UNIX tools: `sed`, `awk`, `bc`, `sort`, `date`, `gzip`, `cut`, `grep`, `dirname`
 * UGE ver. 8.6.7 - Univa Grid Engine for parallelization of `request_closest.sh` and `request2dissim.sh` 
 * NCBI BLAST ver. 2.6.0+ - for `request_closest.sh` for sequences
