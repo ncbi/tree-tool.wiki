@@ -18,10 +18,9 @@ This SQL command will print the encoded lineage for _Aquabacterium pictum_:
 
     EXEC NCBI.tax2phen 2315236, 0;
 
-# Computation of taxonomy miscongruence
+# Directory `phen/`
 
-Suppose a tree file `tree` created by `makeDistTree` contains NCBI assemblies.<br>
-Let the file `genome.tab` contain two columns: assembly id and taxid:
+Let the file `genome.tab` contain two columns: NCBI assembly id and NCBI taxid:
 
     $ head -3 genome.tab
     3378    441960
@@ -34,6 +33,9 @@ Create a directory `phen/` with encoded taxonomic lineages for each assembly:
     $DT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
        -C %QNCBI.tax2phen %2, 0%Q | grep -v '(return status = 0)' > phen/%1"
 
+# Computation of taxonomy miscongruence
+
+Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
 Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree:
 
     $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 ""
@@ -48,9 +50,13 @@ The symbol "!" which is the last on the line helps finding this line by `grep`.<
 The value 1.57 in parentheses equals the taxonomy miscongruence divided over the number of assemblies in the tree.
 
 # Comparing two trees by taxonomy miscongruence
-
-Suppose there are two trees of assemblies stored in the files, `tree1` and `tree2`, created by `makeDistTree` or converted to the `makeDistTree` format.<br>
-And suppose the directory `phen/` contains encoded taxonomic lineages for the assemblies in these two trees - see the above section.<br>
+Suppose two trees of assemblies are stored in the files `tree1` and `tree2` created by `makeDistTree` or converted to the `makeDistTree` format, and these assemblies are in `phen/`<br>
 Then this command will create two intersection trees and compute the taxonomy miscongruence for each of them:
 
     $DT/phylogeny/tree2_quality_phen.sh tree1 tree2 phen 0 ""
+
+# Assigning taxonomic names to interior nodes
+Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
+Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree and create the file `gain_nodes`:
+
+    $DT/phylogeny/tree2names.sh tree phen 0
