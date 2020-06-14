@@ -1,12 +1,23 @@
 # Get bacterial genomes
 
-Get a reservoir of bacterial genomes and store them in the subdirectories of the directory `genome/`.<br>
+Create a reservoir of bacterial genomes and store them in the subdirectories of the directory `genome/`.<br>
 The name of each subdirectory should be the genome identifier.<br>
-Example of 120 genomes:
+For example,
 
-    cp $DT/phylogeny/data/bac120.tar.gz .
+    $ ls genome/ | wc -l
+    120
+    $ ls genome/ | head -3
+    1009688
+    10135698
+    1046658
+    $ ls genome/1009688
+    1009688.dna
 
 In this example the genome names are GenBank assembly identifiers.
 
-
 # Prepare for dissimilarity computation
+
+Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
+
+    $DT/trav -step 1  genome  "prodigal  -o /dev/null  -i %d/%f/%f.dna  -d %d/%f/%f.cds &> /dev/null"
+
