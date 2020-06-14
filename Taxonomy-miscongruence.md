@@ -69,4 +69,5 @@ As a result a file `gain_nodes` is created, where each line has format<br>
 
 which means that `<txonomic name>` is gained at the least common ancestor of assemblies `<asm1>` and `<asm2>`.
 
+# Directory `phen/` in a distance tree incremental directory
 
