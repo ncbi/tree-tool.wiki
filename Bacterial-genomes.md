@@ -19,5 +19,6 @@ In this example the genome names are GenBank assembly identifiers.
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
-    $DT/trav -step 1  genome  "prodigal  -o /dev/null  -i %d/%f/%f.dna  -d %d/%f/%f.cds &> /dev/null"
+    $DT/trav -step 1  genome  \
+        "prodigal  -o /dev/null  -i %d/%f/%f.dna  -d %d/%f/%f.cds &> /dev/null"
 
