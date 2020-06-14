@@ -35,6 +35,10 @@ Create a directory `phen/` with encoded taxonomic lineages for each assembly:
 
 This directory will be used in the below sections.
 
+The name "phen" means "phenotypes".<br>
+These are Boolean attributes of the tree objects.<br>
+These attributes are not used in a tree building.
+
 # Computation of taxonomy miscongruence
 
 Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
