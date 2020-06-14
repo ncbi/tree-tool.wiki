@@ -22,7 +22,18 @@ Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
     $DT/trav genome  "prodigal  -o /dev/null  -i %d/%f/%f.dna  -d %d/%f/%f.cds"
 
-Create files with CDS hashes:
+Create files with CDS hashes `<asm>.hash-CDS`:
 
-    $DT/trav genome "$DT/dissim/fasta2hash %d/%f/%f.cds %d/%f/%f.hash-CDS  -cds  \
+    $DT/trav genome "$DT/genetics/fasta2hash %d/%f/%f.cds %d/%f/%f.hash-CDS  -cds  \
         -gene_finder prodigal  -min_prot_len 150"
+
+Create files with protein hashes `<asm>.hash-PRT`:
+
+    $DT/trav genome "$DT/genetics/fasta2hash %d/%f/%f.cds %d/%f/%f.hash-PRT  -cds  \
+        -gene_finder prodigal  -min_prot_len 150  -translate"
+
+Create protein FASTA files `<asm>.prot`:
+
+    $DT/trav genome "$DT/genetics/fasta2hash %d/%f/%f.cds %d/%f/%f.hash-PRT1  -cds  \
+        -gene_finder prodigal  -translate  -min_prot_len 0  -out_prot %d/%f/%f.prot \
+        && rm %d/%f/%f.hash-PRT1"
