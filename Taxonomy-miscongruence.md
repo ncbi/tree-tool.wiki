@@ -71,4 +71,8 @@ which means that `<txonomic name>` is gained at the least common ancestor of ass
 
 # Directory `phen/` in an [Incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory)
 
+If an incremental distance tree directory has the subdirectory `phen/` which is a link to a directory with encoded taxonomic lineages for each reservoir object, then the taxonomy miscongruence for the initial tree can be computed by 
 
+    $DT/phylogeny/distTree_inc_tree1_quality.sh
+
+and this script will be invoked by `distTree_inc.sh` and `distTree_inc_delete.sh`.
