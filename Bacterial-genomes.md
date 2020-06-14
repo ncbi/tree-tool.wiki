@@ -38,7 +38,7 @@ Create protein FASTA files `<asm>.prot`:
         -gene_finder prodigal  -translate  -min_prot_len 0  -out_prot %d/%f/%f.prot \
         && rm %d/%f/%f.hash-PRT1"
 
-Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create files `<asm>.univ` (universal proteins with matching HMMs) and `<asm>.prot-univ` (FASTA files with segments of universal proteins matching HMMs):
+Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create FASTA files `<asm>.prot-univ` (segments of universal proteins matching HMMs):
 
     $DT/trav genome "$DT/genetics/prots2hmm_univ.sh %d/%f/%f bacteria_odb10.LIB 1 log"
 
