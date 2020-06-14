@@ -13,7 +13,8 @@ For example,
     $ ls genome/1009688
     1009688.dna
 
-In this example the genome names are GenBank assembly identifiers.
+In this example the genome names are GenBank assembly identifiers.<br>
+Remove contigs of length below 1000 bp.
 
 # Prepare for dissimilarity computation
 
