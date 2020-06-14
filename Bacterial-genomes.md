@@ -41,3 +41,10 @@ Create protein FASTA files `<asm>.prot`:
 Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create files `<asm>.univ` (universal proteins with matching HMMs) and `<asm>.prot-univ` (FASTA files with segments of universal proteins matching HMMs):
 
     $DT/trav genome "$DT/genetics/prots2hmm_univ.sh %d/%f/%f bacteria_odb10.LIB 1 log"
+
+Create files with Pfam HMM hashes:
+
+    $DT/trav genome "$DT/genetics/prots2hmm_hash.sh %d/%f/%f.prot Pfam-A.hmm \
+        0 %d/%f/%f.HMM %d/%f/%f.hash-HMM log"
+
+(not finished)
