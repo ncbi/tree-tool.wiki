@@ -11,7 +11,7 @@ A user must have DDL permissions in the database, including `create schema`.
 
     $DT/ncbitax/integrity.sh <Server> <Database> NCBI
 
-The tax_ids printed by this script have inconsistent taxonomic lineage.
+The tax_ids printed by this script have inconsistent taxonomic lineages.
 
 # Test
 This SQL command will print the encoded lineage for _Aquabacterium pictum_:
