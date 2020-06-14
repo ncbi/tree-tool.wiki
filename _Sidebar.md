@@ -1,4 +1,4 @@
-[Overview](https://github.com/vbrover/dm/wiki/Distance-tree-building-tools)
+[Overview](https://github.com/vbrover/dm/wiki)
 
 * [Dependencies](https://github.com/vbrover/dm/wiki/Dependencies)
 * [Installation](https://github.com/vbrover/dm/wiki/Installation)
