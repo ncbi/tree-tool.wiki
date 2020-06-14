@@ -1,6 +1,6 @@
 # Get bacterial genomes
 
-Create a reservoir of bacterial genomes and store them in the subdirectories of the directory `genome/`.<br>
+Create a reservoir of bacterial genomes in FASTA format and store them in the subdirectories of the directory `genome/`.<br>
 The name of each subdirectory should be the genome identifier.<br>
 For example,
 
