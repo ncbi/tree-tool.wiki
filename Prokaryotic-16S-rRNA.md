@@ -1,12 +1,9 @@
-### Dependencies
-NCBI BLAST - commands `blastn`, `makeblastdb` should run.
-
 ### Get sequences
 
 Create a directory `seq/` containing prokaryotic 16S rRNA sequences in FASTA format.<br>
 The sequences should be filtered for quality.<br>
 Each sequence must be in a separate file.<br>
-The name of a file must be the same as the identifier of the sequence in the FASTA header.
+The name of a file must be the same as the identifier of the sequence in a FASTA header.
 
 An example of 120 sequences is provided:
 
