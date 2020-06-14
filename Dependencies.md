@@ -9,5 +9,6 @@ Dependencies:
 * SQL Server ver. 17.9.1 - for `request_closest.sh` for genomes and for taxonomy miscongruence
 * Prodigal ver. 2.6.3 - to prepare data for `request2dissim.sh` for prokaryotic genomes
 * GeneMark-ES ver. 4.39 - to prepare data for `request2dissim.sh` for eukaryotic genomes
+* BUSCO ver. 10 - HMM library to prepare data for `request2dissim.sh` for genomes
 * HMMER ver. 3.1b2 - to prepare data for `request2dissim.sh` for genomes
 
