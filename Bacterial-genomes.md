@@ -20,6 +20,9 @@ Remove contigs of length below 1000 bp.
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
-    $DT/trav -step 1  genome  \
-        "prodigal  -o /dev/null  -i %d/%f/%f.dna  -d %d/%f/%f.cds &> /dev/null"
+    $DT/trav genome  "prodigal  -o /dev/null  -i %d/%f/%f.dna  -d %d/%f/%f.cds"
 
+Create files with CDS hashes:
+
+    $DT/trav genome "$DT/dissim/fasta2hash %d/%f/%f.cds %d/%f/%f.hash-CDS  -cds  \
+        -gene_finder prodigal  -min_prot_len 150"
