@@ -16,7 +16,7 @@ For example,
 In this example the genome names are GenBank assembly identifiers.<br>
 Remove contigs of length below 1000 bp.
 
-# Prepare for dissimilarity computation
+# Create files for `request_closest.sh` and `request2dissim.sh`
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
