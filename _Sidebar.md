@@ -11,4 +11,3 @@
 * Biological examples
   * [Class A beta-lactamases](https://github.com/vbrover/dm/wiki/Class-A-beta-lactamases)
   * [Prokaryotic 16S rRNA](https://github.com/vbrover/dm/wiki/Prokaryotic-16S-rRNA)
-  * [Bacterial genomes](https://github.com/vbrover/dm/wiki/Bacterial-genomes)
