@@ -47,6 +47,10 @@ Create files with Pfam HMM hashes `<asm>.hash-HMM`:
     $DT/trav genome "$DT/genetics/prots2hmm_hash.sh %d/%f/%f.prot Pfam-A.hmm \
         0 %d/%f/%f.HMM %d/%f/%f.hash-HMM log"
 
+
+***
+**The below text should be modified**
+
 ### Create an incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init.sh inc 1 "" 0 NAN NAN "" 0
