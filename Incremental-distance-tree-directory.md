@@ -3,11 +3,13 @@ They is stored in a specifically organized directory, referred to as an _increme
 which contains the following files and subdirectories.<br>
 
 ### Files with parameters
-* `grid_min`: Min. number of dissimilarity requests to be processed on a grid, > 0;
+* `grid_min`: min. number of dissimilarity requests to be processed on a grid, > 0;
 * `variance`: parameters to be placed after `makeDistTree -variance`.<br> For example, to implement the variance function L^4.5 this file must contain: `pow -variance_power 4.5`;
-* `hybridness_min`: Min. hybridness, > 1, or 0 meaning no hybrids identification;
+* `hybridness_min`: min. hybridness, > 1, or 0 meaning no hybrids identification;
 * `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
-* `genogroup_barrier`: Dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
+* `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
+* `server`: SQL server name;
+* `database`: database on the SQL server
 
 ### Updatable files and directories<br>
 * `version`: version number of the files;
