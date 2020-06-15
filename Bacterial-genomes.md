@@ -1,4 +1,4 @@
-# Get bacterial genomes
+### Get bacterial genomes
 
 Create a reservoir of bacterial genomes in FASTA format and store them in the subdirectories of the directory `genome/`.<br>
 The name of each subdirectory should be the genome identifier.<br>
@@ -16,7 +16,7 @@ For example,
 In this example the genome names are GenBank assembly identifiers.<br>
 Remove contigs of length below 1000 bp.
 
-# Create files for `request_closest.sh` and `request2dissim.sh`
+### Create files for `request_closest.sh` and `request2dissim.sh`
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
