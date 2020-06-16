@@ -10,12 +10,12 @@ Compute complete matrix of pairwise dissimilarities and store them in a Data mas
 
 Make a tree:
 
-    $DT/phylogeny/makeDistTree  -data bla-A  -dissim_attr "cons" \
+    $DT/phylogeny/makeDistTree  -data bla-A  -dissim_attr "dissim" \
       -variance pow  -variance_power 2  -optimize  -subgraph_iter_max 5 \
       -output_tree bla-A.tree
     # Time: 8 min.
 
 Use the same dissimilarities  to compute multi-dimensional sclaling:
 
-    $DT/dm/mds  bla-A  -attr "cons"  -attrType 1  -maxClusters 6  > bla-A.mds
+    $DT/dm/mds  bla-A  -attr "dissim"  -attrType 1  -maxClusters 6  > bla-A.mds
     
