@@ -15,6 +15,7 @@ e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
 
 ### `$DT/phylogeny/distTree_inc.sh`
 Incremental distance tree building.<br>
+Requires a computer with large memory.<br>
 
 On finishing, a Data Master format file `leaf_errors.dm` is created.<br>
 This file contains two attributes defined on objects:
