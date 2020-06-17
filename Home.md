@@ -14,3 +14,5 @@ A _distance tree_ of a set of objects is an estimation of their evolution tree w
 A _reservoir_ of objects is a collection of objects (directory, database table) which are used for incremental tree building.<br>
 Each object should have a _name_ - a sequence of alpha-numeric characters or '_' symbols.<br>
 A _list of objects_ file is a file where each line is an object name.
+
+Variable `$DT` is the root directory where this software is copied from `github` to - see the Installation section.
