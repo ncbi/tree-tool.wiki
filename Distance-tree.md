@@ -1,6 +1,6 @@
-All distance tree tools are in the directory `$DT/` or its subdirectories, see the Installation section.
+The executables are in the directory `$DT/phylogeny/`.
 
-### `$DT/phylogeny/makeDistTree`
+### `makeDistTree`
 Optimize an existing distance tree or create a distance tree.
 
 Main parameters:
@@ -50,7 +50,7 @@ Remove all objects from a tree `in.tree` which are not in the list `list`:
     $DT/phylogeny/makeDistTree  -input_tree in.tree  -keep list  -output_tree out.tree
 
 
-### `$DT/phylogeny/tree2genogroup`
+### `tree2genogroup`
 Find genogroups in a tere given a distance threshold.<br>
 Main parameters:
 * _input_tree_: Input tree file;
@@ -60,7 +60,7 @@ Main parameters:
 * `-genogroup_under_genogroup` _table_: Output file with lines: `<node1 LCA name> <node2 LCA name>`, where nodes belong to different genogroups, but node1 is a child of node2.
 
 
-### `$DT/phylogeny/tree2obj.sh`
+### `tree2obj.sh`
 Print the list of objects of a distance tree.<br>
 Parameter: Input distance tree made by `makeDistTree`.
 
@@ -73,13 +73,13 @@ Optimize of an existing tree using a subset of dissimilarities with a change of 
       -variance pow  -variance_power 3  -optimize  -subgraph_iter_max 2 
 
 
-### `$DT/phylogeny/hybrid2list.sh`
+### `hybrid2list.sh`
 Extract the list of hybrid objects from the file _hybrid_triangles_ made by `makeDistTree` and print it.<br>
 Parameter: file _hybrid_triangles_.
 
 ## Converters
 
-### `$DT/phylogeny/printDistTree`
+### `printDistTree`
 Main parameters:
 * Input tree file
 * `-name_match` _name_match_: File with lines: `<name_old> <tab> <name_new>`, to replace leaf names;
@@ -100,17 +100,17 @@ Convert a tree from an internal format to Newick without adding normalized objec
     $DT/phylogeny/printDistTree  Enterobacteriaceae.tree  -order  -decimals 4 \
        > Enterobacteriaceae.nw
 
-### `$DT/phylogeny/newick2tree`
+### `newick2tree`
 Convert a newick tree to the `makeDistTree` tree format.<br>
 Parameter: Input newick tree.
 
-### `$DT/phylogeny/asnt2tree`
+### `asnt2tree`
 
-### `$DT/phylogeny/attr2_2paup`
+### `attr2_2paup`
 
-### `$DT/phylogeny/attr2_2phylip`
+### `attr2_2phylip`
 
-# Comparisan with PAUP*
+# Comparison with PAUP*
 PAUP* version used: `Portable version 4.0b10 for Unix`
 
 ### Prepare data for PAUP*
