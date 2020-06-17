@@ -1,3 +1,5 @@
+The executables are in the directory `$DT/`.
+
 # Common utilities
 
 ### `file2hash`
