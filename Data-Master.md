@@ -139,7 +139,7 @@ Where<br>
 
 # Executables
 
-Executables are in the subdirectory `$DT/dm`.
+The executables are in the directory `$DT/dm/`.
 
 ## Converters
 
