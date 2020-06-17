@@ -1,4 +1,4 @@
-### Installation
+### Install
 Create the directory `dm/` in the current directory and copy all source files into it.
 
     git clone https://github.com/vbrover/dm.git
@@ -14,7 +14,13 @@ Compile all executables in `$DT/`:
 
 The last printed line must be "SUCCESS!".
 
-### Testing
+### Update to a new version
+
+    cd $DT
+    git pull origin master
+    ./make.sh
+
+### Test
 Slow due to extra checks.<br>
 Each test should print "SUCCESS!" at the end.
 
