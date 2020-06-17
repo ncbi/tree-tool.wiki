@@ -2,6 +2,7 @@
 
 * [Dependencies](https://github.com/vbrover/dm/wiki/Dependencies)
 * [Installation](https://github.com/vbrover/dm/wiki/Installation)
+* [Utilities](https://github.com/vbrover/dm/wiki/Utilities)
 * [Data Master](https://github.com/vbrover/dm/wiki/Data-Master)
 * [Dissimilarities](https://github.com/vbrover/dm/wiki/Dissimilarities)
 * [Distance tree](https://github.com/vbrover/dm/wiki/Distance-tree)
