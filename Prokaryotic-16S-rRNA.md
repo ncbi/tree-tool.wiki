@@ -1,4 +1,4 @@
-### Get sequences
+### Get sequence files
 
 Create a directory `seq/` containing prokaryotic 16S rRNA sequences in FASTA format.<br>
 The sequences should be filtered for quality.<br>
@@ -12,6 +12,17 @@ An example of 120 sequences is provided:
     $DT/genetics/splitFastaDna 16S.fa seq
     rm 16S.fa
 
+### Put sequences into the table `Locus`
+
+    ls seq > seq.list
+    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' seq.list <SCHEMA>..ListC
+
+Run SQL command:
+
+    insert into Locus (id, taxroot, gene)
+      select id, 2, '16S'
+        from ListC;
+
 ### Create an incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init_stnd.sh inc $DT/phylogeny/inc/rRNA/bacteria \
@@ -21,44 +32,14 @@ If the Univa Grid Engine is not available then the 120 example sequences can be 
 
     echo "10000" > inc/grid_min
 
-### Test `inc/request2dissim.sh`
-Identifiers from the example data are used.
-
-    echo "NR_024706.1  NR_028658.1" >  req
-    echo "NR_024832.1  NR_028765.1" >> req
-    inc/request2dissim.sh req out log
-
-The result should be:
-
-    $ echo $?
-    0
-    $ cat out
-    NR_024706.1	NR_028658.1	1.083605e+01
-    NR_024832.1	NR_028765.1	5.060750e+00
-    $ ls log
-    ls: cannot access 'log': No such file or directory
-
-The file `log` does not exist because `inc/request2dissim.sh` has finished successfully.<br>
-Otherwise `log` would have contained error messages.
-
-    rm req out
-
 ### Build an initial tree
 Create a list of objects `start.list` for the initial tree:
 
     ls seq | sort -R | head -100 | sort > start.list
 
-Backup `inc/` just in case:
-
-    cp -r inc inc1
-
 Build an initial tree for 100 sequences:
 
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
-    # Time: 4 min. for 100 objects
-
-On finishing, a Data Master format file `data.dm` is created.<br>
-This file contains a two-way attribute "dissim" - dissimilarity matrix computed by `inc/request2dissim.sh`.
 
 ### Test `inc/request_closest.sh`
 An identifier from the example data is used.
