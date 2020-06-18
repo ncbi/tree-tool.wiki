@@ -33,6 +33,7 @@ Each test should print "SUCCESS!" at the end.
     # Time: ~50 min. on a 1200 MHz computer
 
 ### Database tables
+This is needed for incremental tree building.
 
     sqsh-ms  -S <SERVER>  -D <DATABASE>  -i $DT/database/distTree_inc.sql
     
