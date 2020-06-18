@@ -12,7 +12,7 @@ Create an incremental distance tree directory with the parameter files and scrip
     * fungi
     * protists
   * rRNA
-    * bactarial 16S
+    * bacterial 16S
     * fungi
       * ITS
       * 18S
