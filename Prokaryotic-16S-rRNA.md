@@ -29,7 +29,7 @@ Populate the table `Locus` by the SQL command:
     $DT/phylogeny/distTree_inc_init_stnd.sh inc $DT/phylogeny/inc/rRNA/bacteria \
        <SERVER> <DATABASE> <BULK_LOCAL> '<BULK_REMOTE>'
 
-If the Univa Grid Engine is not available then the 120 example sequences can be processed by disabling the grid engine by this command:
+If the Univa Grid Engine is not available then the example sequences can be processed by disabling the grid engine by this command:
 
     echo "10000" > inc/grid_min
 
