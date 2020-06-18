@@ -12,12 +12,13 @@ An example of 120 sequences is provided:
     $DT/genetics/splitFastaDna 16S.fa seq
     rm 16S.fa
 
-### Put sequences into the table `Locus`
+### Put sequence names into the table `Locus`
+Populate the table `ListC`:
 
     ls seq > seq.list
     $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' seq.list <SCHEMA>..ListC
 
-Run SQL command:
+Populate the table `Locus` by the SQL command:
 
     insert into Locus (id, taxroot, gene)
       select id, 2, '16S'
@@ -41,24 +42,12 @@ Build an initial tree for 100 sequences:
 
     $DT/phylogeny/distTree_inc_complete.sh inc start.list
 
-### Test `inc/request_closest.sh`
-An identifier from the example data is used.
-
-    inc/request_closest.sh NR_024706.1
-
-A list of 99 identifiers should be printed.
-
 ### Build a tree incrementally from the initial tree
 Create a list of objects `new.list` to add to the tree incrementally:
 
     ls seq > seq.list
     $DT/setMinus seq.list start.list > new.list
     rm seq.list
-
-Backup `inc/` just in case:
-
-    rm -rf inc1
-    cp -r inc inc1
 
 Transfer the objects in `new.list` to `inc/new/`:
 
