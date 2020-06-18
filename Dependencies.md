@@ -1,4 +1,3 @@
-Dependencies:
 * UNIX
   * `bash`
   * `make`
