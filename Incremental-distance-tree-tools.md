@@ -10,6 +10,9 @@ For an incremental distance tree directory and a list of objects
 compute a complete pairwise dissimilarity matrix, store it in a Data Master file `data.dm` 
 and build a distance tree.
 
+On finishing, a Data Master format file `data.dm` is created.<br>
+This file contains a two-way attribute "dissim" - dissimilarity matrix computed by `inc/request2dissim.sh`.
+
 ### `calibrateDissims.sh`
 Test specific variance or dissimilarity parameters on a pairwise dissimilarity matrix stored in a Data Master file, 
 e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
