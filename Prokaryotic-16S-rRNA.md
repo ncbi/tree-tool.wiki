@@ -15,7 +15,7 @@ An example of 120 sequences is provided:
 ### Create an incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init_stnd.sh inc $DT/phylogeny/inc/rRNA/bacteria \
-       "" <SERVER> <DATABASE> <BULK_LOCAL> '<BULK_REMOTE>'
+       <SERVER> <DATABASE> <BULK_LOCAL> '<BULK_REMOTE>'
 
 If the Univa Grid Engine is not available then the 120 example sequences can be processed by disabling the grid engine by this command:
 
