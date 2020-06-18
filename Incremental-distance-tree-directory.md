@@ -9,7 +9,9 @@ which contains the following files and subdirectories.<br>
 * `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
 * `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
 * `server`: SQL server name;
-* `database`: database on the SQL server
+* `database`: database on the SQL server;
+* `bulk`: local directory for bulk inserts;
+* `bulk_remote`: path in Universal Naming Convention to the local bulk directory.
 
 ### Updatable files and directories<br>
 * `version`: version number of the files;
@@ -21,14 +23,14 @@ which contains the following files and subdirectories.<br>
 * `phen/`: directory with "phenotype" attributes of objects, see [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence);
 * `phen_large`: 0 or 1; 1 means that the files in the `phen/` directory are grouped into subdirectories named `file2hash <file name>`;
 * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
-* `finished`: empty file created if the iterations of the incremental tree building are finished;
+* `finished`: empty file created if the iterations of the incremental tree building are finished.
 
 ### Optional empty files
 These files are created manually.<br>
 They act as Boolean flags.<br>
 The presence of these files controls the work of `distTree_inc.sh`:
 * `stop`: `distTree_inc.sh` must stop; 
-* `skip`: incrementations must be skipped and the next steps must start; 
+* `skip`: incrementations must be skipped and the next steps must start.
 
 ### Scripts 
 These scripts act like virtual procedures in object-oriented programming.<br>
