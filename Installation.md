@@ -34,5 +34,5 @@ Each test should print "SUCCESS!" at the end.
 
 ### Database tables
 
-    sqsh-ms  -S <Server>  -D <Database>  -i $DT/database/distTree_inc.sql
+    sqsh-ms  -S <SERVER>  -D <DATABASE>  -i $DT/database/distTree_inc.sql
     
