@@ -3,7 +3,22 @@ All incremental distance tree scripts start with `distTree_inc`.<br>
 The first parameter of these scripts is an [incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory).<br>
 
 ### `distTree_inc_init.sh`
-Create an incremental distance tree directory with constant parameter files and empty scripts.
+Create an incremental distance tree directory with parameter files and empty scripts.
+
+### `distTree_inc_init_stnd.sh`
+Create an incremental distance tree directory with the parameter files and scripts from standard for a biologial project:
+  * Genome
+    * bacteria
+    * fungi
+    * protists
+  * rRNA
+    * bactarial 16S
+    * fungi
+      * ITS
+      * 18S
+      * 28S
+    * eukaryotic 18S
+      
 
 ### `distTree_inc_complete.sh`
 For an incremental distance tree directory and a list of objects 
