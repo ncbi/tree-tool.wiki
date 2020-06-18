@@ -32,3 +32,7 @@ Each test should print "SUCCESS!" at the end.
     ./distTree_test.sh go
     # Time: ~50 min. on a 1200 MHz computer
 
+### Database tables
+
+    sqsh-ms  -S <Server>  -D <Database>  -i $DT/database/distTree_inc.sql
+    
