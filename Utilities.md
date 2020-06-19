@@ -24,7 +24,17 @@ Usage:
     trav <items> <command>
 
 `<items>`: file with a list of items or directory.<br>
-`<command>`: Text with special symbols: "%d" = <items>, "%f" - item, "%1" - subitem #1, "%2" - subitem #2, ... "%9" - subitem #9, "%h" - item hash (0..999), "%n" - sequential number, "%q" - single quote, "%Q" - double quote, "%D" - $, "%G" - `, "%P" - %
+`<command>`: Text with special symbols: "%d" = <items>, "%f" - item, "%1" - subitem #1, "%2" - subitem #2, ... "%9" - subitem #9, "%h" - item hash (0..999), "%n" - sequential number, "%q" - single quote, "%Q" - double quote, "%D" - $, "%G" - `, "%P" - %.<br>
+Example:
+
+    $ cat list
+    cat
+    mouse
+    dog
+    $ trav list -noprogress "echo '%Q %G %P %D %d %n %h %f'"
+    " ` % $ list 1 59 cat
+    " ` % $ list 2 532 mouse
+    " ` % $ list 3 41 dog
 
 # Univa Grid Engine
 
