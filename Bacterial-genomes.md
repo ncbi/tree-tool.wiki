@@ -71,9 +71,9 @@ Populate column `Genome.total_len`:
 
 Populate table `GenomeHash`:
 
-    $DT/trav genome.list "$DT/genetics/hash2table.sh %f CDS" >  GenomeHash
-    $DT/trav genome.list "$DT/genetics/hash2table.sh %f PRT" >> GenomeHash
-    $DT/trav genome.list "$DT/genetics/hash2table.sh %f HMM" >> GenomeHash
+    $DT/trav genome.list "$DT/database/hash2table.sh %f CDS" >  GenomeHash
+    $DT/trav genome.list "$DT/database/hash2table.sh %f PRT" >> GenomeHash
+    $DT/trav genome.list "$DT/database/hash2table.sh %f HMM" >> GenomeHash
     cat GenomeHash | tr '\t' '|' > GenomeHash.bulk
     $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' GenomeHash.bulk <DATABASE>..GenomeHash
 
