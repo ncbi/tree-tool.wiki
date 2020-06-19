@@ -75,7 +75,8 @@ Populate table `GenomeHash`:
     $DT/trav genome.list "$DT/database/hash2table.sh %f PRT" >> GenomeHash
     $DT/trav genome.list "$DT/database/hash2table.sh %f HMM" >> GenomeHash
     cat GenomeHash | tr '\t' '|' > GenomeHash.bulk
-    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' GenomeHash.bulk <DATABASE>..GenomeHash
+    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' \
+        GenomeHash.bulk <DATABASE>..GenomeHash
 
 Populate columns `Genome.cdss` and `Genome.prots`:
 
