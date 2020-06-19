@@ -142,4 +142,18 @@ This file contains two attributes defined on objects:
 
 Large values of these attributes identify outlier objects.
 
+### Update the table `FreqHash`
+
+    select GenomeHash.[type], GenomeHash.[hash]   -- PAR
+      into #T
+      from      GenomeHash (nolock)
+           join Genome (nolock) on Genome.id = GenomeHash.genome
+      where Genome.tax_root = 2  -- PAR ??
+      group by GenomeHash.[hash], GenomeHash.[type]
+      having count(*) > 5000  -- PAR  -- k; log^x(n) can be used !??
+      option (hash join);
+    truncate table FreqHash;
+    insert into FreqHash (tax_root, [type], [hash])
+      select                     2, [type], [hash]
+        from #T;
 
