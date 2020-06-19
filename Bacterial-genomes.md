@@ -18,7 +18,7 @@ The result for 120 assemblies should look like this:
     2568628.dna
 
 
-### Prepare data for `request_closest.sh` and `request2dissim.sh`
+### Prepare data in `genome/`
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
@@ -42,13 +42,40 @@ Create protein FASTA files `<asm>.prot`:
 
 Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create FASTA files `<asm>.prot-univ` with segments of universal proteins matching HMMs:
 
-    $DT/trav genome.list "$DT/genetics/prots2hmm_univ.sh %d/%h/%f/%f bacteria_odb10.LIB 1 log"
+    $DT/trav genome.list \
+       "$DT/genetics/prots2hmm_univ.sh %d/%h/%f/%f bacteria_odb10.LIB 1 log"
 
 Create files with Pfam HMM hashes `<asm>.hash-HMM`:
 
     $DT/trav genome.list "$DT/genetics/prots2hmm_hash.sh %d/%h/%f/%f.prot Pfam-A.hmm \
         0 %d/%h/%f/%f.HMM %d/%h/%f/%f.hash-HMM log"
 
+### Prepare the database
+Insert the list of assemblies into teh table `Genome`:
+
+    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' genome.list <DATABASE>..List
+
+Run SQL:
+
+    insert into Genome (id, tax_root)
+      select id, 2
+        from List;
+
+Populate column `Genome.total_len`:
+
+    $DT/trav genome.list \
+       "echo %Qupdate Genome set total_len = %G$DT/genetics/fasta2len genome/%h/%f/%f.dna \
+        | cut -f 2 -d ' ' | $DT/dm/count | grep -w ^sum | cut -f 2%G where id = %f;go%Q" \
+        | tr ';' '\n' > total_len.sql
+    sqsh-ms  -S <SERVER>  -D <DATABASE>  -i total_len.sql
+
+Populate table `GenomeHash`:
+
+    $DT/trav genome.list "$DT/genetics/hash2table.sh %f CDS" >  GenomeHash
+    $DT/trav genome.list "$DT/genetics/hash2table.sh %f PRT" >> GenomeHash
+    $DT/trav genome.list "$DT/genetics/hash2table.sh %f HMM" >> GenomeHash
+    cat GenomeHash | tr '\t' '|' > GenomeHash.bulk
+    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' GenomeHash.bulk <DATABASE>..GenomeHash
 
 ### Create an incremental distance tree directory `inc/`
 
