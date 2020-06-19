@@ -1,4 +1,4 @@
-### Install
+### Install software
 Create the directory `dm/` in the current directory and copy all source files into it.
 
     git clone https://github.com/vbrover/dm.git
@@ -14,13 +14,13 @@ Compile all executables in `$DT/`:
 
 The last printed line must be "SUCCESS!".
 
-### Update to a new version
+### Update software to a new version
 
     cd $DT
     git pull origin master
     ./make.sh
 
-### Test
+### Test software
 Slow due to extra checks.<br>
 Each test should print "SUCCESS!" at the end.
 
@@ -32,7 +32,7 @@ Each test should print "SUCCESS!" at the end.
     ./distTree_test.sh go
     # Time: ~50 min. on a 1200 MHz computer
 
-### Database tables
+### Create database tables
 This is needed for incremental tree building.
 
     sqsh-ms  -S <SERVER>  -D <DATABASE>  -i $DT/database/distTree_inc.sql
