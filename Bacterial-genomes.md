@@ -57,8 +57,8 @@ Insert the list of assemblies into teh table `Genome`:
 
 Run SQL:
 
-    insert into Genome (id, tax_root)
-      select id, 2
+    insert into Genome (id, tax_root, annot_tried)
+      select id, 2, 1
         from List;
 
 Populate column `Genome.total_len`:
@@ -76,6 +76,25 @@ Populate table `GenomeHash`:
     $DT/trav genome.list "$DT/genetics/hash2table.sh %f HMM" >> GenomeHash
     cat GenomeHash | tr '\t' '|' > GenomeHash.bulk
     $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' GenomeHash.bulk <DATABASE>..GenomeHash
+
+Populate columns `Genome.cdss` and `Genome.prots`:
+
+    select genome, [type], count(*) c
+      into #T
+      from GenomeHash (nolock)
+      group by genome, [type];
+    update Genome
+      set cdss = #T.c
+      from      #T
+           join Genome on Genome.id = #T.genome
+      where     #T.[type] = 'CDS'
+            and #T.c != isnull (Genome.cdss,0);
+    update Genome
+      set prots = #T.c
+      from      #T
+           join Genome on Genome.id = #T.genome
+      where     #T.[type] = 'PRT'
+            and #T.c != isnull (Genome.prots,0);
 
 ### Create an incremental distance tree directory `inc/`
 
