@@ -59,7 +59,7 @@ Create files with Pfam HMM hashes `<asm>.hash-HMM`:
 ### Prepare the database
 Insert the list of assemblies into teh table `Genome`:
 
-    $DT/database/bulk.sh $SERVER $BULK_LOCAL '<BULK_REMOTE>' genome.list $DATABASE..List
+    $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE genome.list $DATABASE..List
 
 Run SQL:
 
@@ -70,9 +70,9 @@ Run SQL:
 Populate column `Genome.total_len`:
 
     $DT/trav genome.list \
-       "echo -e %Qupdate Genome set total_len = %G$DT/genetics/fasta2len genome/%h/%f/%f.dna \
-        | cut -f 2 -d ' ' | $DT/dm/count | grep -w ^sum | cut -f 2%G where id = %f\ngo%Q" \
-        > total_len.sql
+       "echo -e %Qupdate Genome set total_len = %G$DT/genetics/fasta2len \
+        genome/%h/%f/%f.dna | cut -f 2 -d ' ' | $DT/dm/count | grep -w ^sum \
+        | cut -f 2%G where id = %f\ngo%Q" > total_len.sql
     sqsh-ms  -S $SERVER  -D $DATABASE  -i total_len.sql
 
 Populate table `GenomeHash`:
@@ -81,8 +81,8 @@ Populate table `GenomeHash`:
     $DT/trav genome.list "$DT/database/hash2table.sh %f PRT" >> GenomeHash
     $DT/trav genome.list "$DT/database/hash2table.sh %f HMM" >> GenomeHash
     cat GenomeHash | tr '\t' '|' > GenomeHash.bulk
-    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' \
-        GenomeHash.bulk <DATABASE>..GenomeHash
+    $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE \
+        GenomeHash.bulk $DATABASE..GenomeHash
 
 Populate columns `Genome.cdss` and `Genome.prots`:
 
