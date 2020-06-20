@@ -37,6 +37,7 @@ This is needed for incremental tree building.
 
 Set variables:
 
+    # SQL server name
     SERVER=...
     DATABASE=...
     # bulk insert directory
