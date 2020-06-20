@@ -103,6 +103,13 @@ Populate columns `Genome.cdss` and `Genome.prots`:
       where     #T.[type] = 'PRT'
             and #T.c != isnull (Genome.prots,0);
 
+Populate columns `Genome.{long_len,ambig,gc,repeat8}`:
+
+    $DT/trav genome.list "cat genome/%h/%f/%f.stat | sed 's|^.*/||1' | sed 's/\.dna//1' \
+        | awk '{printf %Qupdate Genome set long_len = %Pd, ambig = %Pf, gc = %Pf, \
+             repeat8 = %Pf where id = %Pd\ngo\n%Q, %D2, %D3, %D4, %D5, %D1};'" > stat.sql
+    sqsh-ms  -S $SERVER  -D $DATABASE  -i stat.sql
+
 ### Create an incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init.sh inc 1 "" 0 NAN NAN "" 0
