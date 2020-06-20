@@ -70,9 +70,9 @@ Run SQL:
 Populate column `Genome.total_len`:
 
     $DT/trav genome.list \
-       "echo %Qupdate Genome set total_len = %G$DT/genetics/fasta2len genome/%h/%f/%f.dna \
-        | cut -f 2 -d ' ' | $DT/dm/count | grep -w ^sum | cut -f 2%G where id = %f;go%Q" \
-        | tr ';' '\n' > total_len.sql
+       "echo -e %Qupdate Genome set total_len = %G$DT/genetics/fasta2len genome/%h/%f/%f.dna \
+        | cut -f 2 -d ' ' | $DT/dm/count | grep -w ^sum | cut -f 2%G where id = %f\ngo%Q" \
+        > total_len.sql
     sqsh-ms  -S $SERVER  -D $DATABASE  -i total_len.sql
 
 Populate table `GenomeHash`:
