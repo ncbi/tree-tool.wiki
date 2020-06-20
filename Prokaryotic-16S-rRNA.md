@@ -16,7 +16,7 @@ An example of 120 sequences is provided:
 Populate the table `ListC`:
 
     ls seq > seq.list
-    $DT/database/bulk.sh $SERVER $BULK_LOCAL '<BULK_REMOTE>' seq.list $DATABASE..ListC
+    $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE seq.list $DATABASE..ListC
 
 Populate the table `Locus` by the SQL command:
 
@@ -27,7 +27,7 @@ Populate the table `Locus` by the SQL command:
 ### Create an incremental distance tree directory `inc/`
 
     $DT/phylogeny/distTree_inc_init_stnd.sh inc $DT/phylogeny/inc/rRNA/bacteria \
-       $SERVER $DATABASE $BULK_LOCAL '<BULK_REMOTE>'
+       $SERVER $DATABASE $BULK_LOCAL $BULK_REMOTE
 
 If the Univa Grid Engine is not available then the example sequences can be processed by disabling the grid engine by this command:
 
