@@ -108,7 +108,34 @@ Populate columns `Genome.{long_len,ambig,gc,repeat8}`:
 
 ### Create an incremental distance tree directory `inc/`
 
-    $DT/phylogeny/distTree_inc_init.sh inc 1 "" 0 NAN NAN "" 0
+    $DT/phylogeny/distTree_inc_init_stnd.sh inc $DT/phylogeny/inc/genome/bacteria \
+       $SERVER $DATABASE $BULK_LOCAL $BULK_REMOTE
+
+If the Univa Grid Engine is not available then the example sequences can be processed by disabling the grid engine by this command:
+
+    echo "10000" > inc/grid_min
+
+### Build an initial tree
+Create a list of objects `start.list` for the initial tree:
+
+    sort -R genome.list | head -100 | sort > start.list
+
+Build an initial tree for 100 sequences:
+
+    $DT/phylogeny/distTree_inc_complete.sh inc start.list
+
+### Build a tree incrementally from the initial tree
+Create a list of objects `new.list` to add to the tree incrementally:
+
+    $DT/setMinus genome.list start.list > new.list
+
+Transfer the objects in `new.list` to `inc/new/`:
+
+    $DT/trav new.list "touch inc/new/%f"
+ 
+Run on a computer with large memory:
+
+    $DT/phylogeny/distTree_inc.sh inc 1
 
 
 ### Update the table `FreqHash`
@@ -118,9 +145,9 @@ This is needed to make `inc/request_closest.sh` faster:
       into #T
       from      GenomeHash (nolock)
            join Genome (nolock) on Genome.id = GenomeHash.genome
-      where Genome.tax_root = 2  -- PAR ??
+      where Genome.tax_root = 2  
       group by GenomeHash.[hash], GenomeHash.[type]
-      having count(*) > 5000  -- PAR  -- k; log^x(n) can be used !??
+      having count(*) > 5000  -- PAR 
       option (hash join);
     truncate table FreqHash;
     insert into FreqHash (tax_root, [type], [hash])
