@@ -45,7 +45,18 @@ Set variables:
     # path in Universal Naming Convention to the bulk insert directory
     BULK_REMOTE=...
 
-Then create the tables:
+Then create tables:
 
     sqsh-ms  -S $SERVER  -D $DATABASE  -i $DT/database/distTree_inc.sql
     
+Test `bulk insert`:
+
+    echo -e "5\n10\n15" > list
+    $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE list $DATABASE..List
+    sqsh-ms  -S $SERVER  -D $DATABASE  -m bcp  -C "select id from List"
+
+The result should be:
+
+    5|
+    10|
+    15|
