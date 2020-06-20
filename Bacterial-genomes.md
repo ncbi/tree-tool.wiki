@@ -57,15 +57,11 @@ Create files with Pfam HMM hashes `<asm>.hash-HMM`:
         0 genome/%h/%f/%f.HMM genome/%h/%f/%f.hash-HMM log"
 
 ### Prepare the database
-Insert the list of assemblies into teh table `Genome`:
+Insert the list of assemblies into the table `Genome`:
 
     $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE genome.list $DATABASE..List
-
-Run SQL:
-
-    insert into Genome (id, tax_root, annot_tried)
-      select id, 2, 1
-        from List;
+    sqsh-ms  -S $SERVER  -D $DATABASE  -C \
+        "insert into Genome (id, tax_root, annot_tried)  select id, 2, 1 from List"
 
 Populate column `Genome.total_len`:
 
