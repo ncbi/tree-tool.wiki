@@ -12,7 +12,7 @@
 * HMMER ver. 3.1b2 - for genomes
 * BUSCO ver. 10 - HMM library for genomes
 
-### Incremental tree building is a [Big Data](https://en.wikipedia.org/wiki/Big_data) analysis and needs:
+### Incremental tree building is a [Big Data](https://en.wikipedia.org/wiki/Big_data) analysis which needs:
 * UGE ver. 8.6.7 - Univa Grid Engine for parallelization 
 * SQL Server ver. 17.9.1 - for incremental trees and for taxonomy miscongruence
   * Database on a server
