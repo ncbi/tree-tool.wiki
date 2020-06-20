@@ -19,41 +19,44 @@ The result for 120 assemblies should look like this:
 
 
 ### Prepare data in `genome/`
+Compute nucleotide statistics of genomes:
+
+    $DT/trav genome.list "$DT/genetics/dna2stat genome/%h/%f/%f.dna > genome/%h/%f/%f.stat"
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
-    $DT/trav genome.list  "prodigal  -o /dev/null  -i %d/%h/%f/%f.dna  -d %d/%h/%f/%f.cds"
+    $DT/trav genome.list  "prodigal  -o /dev/null  -i genome/%h/%f/%f.dna  -d genome/%h/%f/%f.cds"
 
 Create files with CDS hashes `<asm>.hash-CDS`:
 
-    $DT/trav genome.list "$DT/genetics/fasta2hash %d/%h/%f/%f.cds %d/%h/%f/%f.hash-CDS \
+    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds genome/%h/%f/%f.hash-CDS \
         -cds  -gene_finder prodigal  -min_prot_len 150"
 
 Create files with protein hashes `<asm>.hash-PRT`:
 
-    $DT/trav genome.list "$DT/genetics/fasta2hash %d/%h/%f/%f.cds %d/%h/%f/%f.hash-PRT \
+    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds genome/%h/%f/%f.hash-PRT \
         -cds  -gene_finder prodigal  -min_prot_len 150  -translate"
 
 Create protein FASTA files `<asm>.prot`:
 
-    $DT/trav genome.list "$DT/genetics/fasta2hash %d/%h/%f/%f.cds %d/%h/%f/%f.hash-PRT1 \
-        -cds -gene_finder prodigal -translate -min_prot_len 0 -out_prot %d/%h/%f/%f.prot \
-        && rm %d/%h/%f/%f.hash-PRT1"
+    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds genome/%h/%f/%f.hash-PRT1 \
+        -cds -gene_finder prodigal -translate -min_prot_len 0 -out_prot genome/%h/%f/%f.prot \
+        && rm genome/%h/%f/%f.hash-PRT1"
 
 Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create FASTA files `<asm>.prot-univ` with segments of universal proteins matching HMMs:
 
     $DT/trav genome.list \
-       "$DT/genetics/prots2hmm_univ.sh %d/%h/%f/%f bacteria_odb10.LIB 1 log"
+       "$DT/genetics/prots2hmm_univ.sh genome/%h/%f/%f bacteria_odb10.LIB 1 log"
 
 Create files with Pfam HMM hashes `<asm>.hash-HMM`:
 
-    $DT/trav genome.list "$DT/genetics/prots2hmm_hash.sh %d/%h/%f/%f.prot Pfam-A.hmm \
-        0 %d/%h/%f/%f.HMM %d/%h/%f/%f.hash-HMM log"
+    $DT/trav genome.list "$DT/genetics/prots2hmm_hash.sh genome/%h/%f/%f.prot Pfam-A.hmm \
+        0 genome/%h/%f/%f.HMM genome/%h/%f/%f.hash-HMM log"
 
 ### Prepare the database
 Insert the list of assemblies into teh table `Genome`:
 
-    $DT/database/bulk.sh <SERVER> <BULK_LOCAL> '<BULK_REMOTE>' genome.list <DATABASE>..List
+    $DT/database/bulk.sh $SERVER $BULK_LOCAL '<BULK_REMOTE>' genome.list $DATABASE..List
 
 Run SQL:
 
@@ -67,7 +70,7 @@ Populate column `Genome.total_len`:
        "echo %Qupdate Genome set total_len = %G$DT/genetics/fasta2len genome/%h/%f/%f.dna \
         | cut -f 2 -d ' ' | $DT/dm/count | grep -w ^sum | cut -f 2%G where id = %f;go%Q" \
         | tr ';' '\n' > total_len.sql
-    sqsh-ms  -S <SERVER>  -D <DATABASE>  -i total_len.sql
+    sqsh-ms  -S $SERVER  -D $DATABASE  -i total_len.sql
 
 Populate table `GenomeHash`:
 
