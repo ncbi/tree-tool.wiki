@@ -25,22 +25,25 @@ Compute nucleotide statistics of genomes:
 
 Find CDSs in the genomes with Prodigal, create files `<asm>.cds`:
 
-    $DT/trav genome.list  "prodigal  -o /dev/null  -i genome/%h/%f/%f.dna  -d genome/%h/%f/%f.cds"
+    $DT/trav genome.list  \
+        "prodigal  -o /dev/null  -i genome/%h/%f/%f.dna  -d genome/%h/%f/%f.cds"
 
 Create files with CDS hashes `<asm>.hash-CDS`:
 
-    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds genome/%h/%f/%f.hash-CDS \
-        -cds  -gene_finder prodigal  -min_prot_len 150"
+    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds \
+        genome/%h/%f/%f.hash-CDS  -cds  -gene_finder prodigal  -min_prot_len 150"
 
 Create files with protein hashes `<asm>.hash-PRT`:
 
-    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds genome/%h/%f/%f.hash-PRT \
-        -cds  -gene_finder prodigal  -min_prot_len 150  -translate"
+    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds \
+        genome/%h/%f/%f.hash-PRT  -cds  -gene_finder prodigal  -min_prot_len 150 \
+        -translate"
 
 Create protein FASTA files `<asm>.prot`:
 
-    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds genome/%h/%f/%f.hash-PRT1 \
-        -cds -gene_finder prodigal -translate -min_prot_len 0 -out_prot genome/%h/%f/%f.prot \
+    $DT/trav genome.list "$DT/genetics/fasta2hash genome/%h/%f/%f.cds \
+        genome/%h/%f/%f.hash-PRT1  -cds  -gene_finder prodigal  -translate \
+        -min_prot_len 0 -out_prot genome/%h/%f/%f.prot \
         && rm genome/%h/%f/%f.hash-PRT1"
 
 Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create FASTA files `<asm>.prot-univ` with segments of universal proteins matching HMMs:
