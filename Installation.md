@@ -35,5 +35,14 @@ Each test should print "SUCCESS!" at the end.
 ### Create database tables
 This is needed for incremental tree building.
 
-    sqsh-ms  -S <SERVER>  -D <DATABASE>  -i $DT/database/distTree_inc.sql
+Set variables:
+
+    SERVER=...
+    DATABASE=...
+    BULK_LOCAL=...
+    BULK_REMOTE=...
+
+Then create the tables:
+
+    sqsh-ms  -S $SERVER  -D $DATABASE  -i $DT/database/distTree_inc.sql
     
