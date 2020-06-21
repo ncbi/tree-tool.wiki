@@ -1,6 +1,6 @@
 "Data Master" is a package of executables for general data analysis.
 
-# Data File Format
+# Data Master file format
 
 Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.<br>
 These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` should be omitted.
@@ -66,7 +66,7 @@ The number of decimals, 8 for the attribute `cons`, does not affect the computat
 The keywords `OBJNUM`, `NAME`, `ATTRIBUTES`, `POSITIVE2` etc. are case-insensitive.<br>
 The names of objects and attributes are case-sensitive.
 
-## Formal Syntax
+## Formal syntax
 
     <file> ::= 
        {# <comment> <new line>}*
@@ -159,7 +159,7 @@ The executables are in the directory `$DT/dm/`.
 
 ### `partial2dm.sh`
 
-## General Operations
+## General operations
 
 ### `dm2objs`
 
@@ -171,7 +171,7 @@ The executables are in the directory `$DT/dm/`.
 
 ### `printDataset`
 
-## Attribute Transformation
+## Attribute transformation
 
 ### `attr2log`
 
@@ -183,7 +183,7 @@ The executables are in the directory `$DT/dm/`.
 
 ### `attr2_multiply`
 
-## Data Analysis Tools
+## Data analysis tools
 
 ### `attrs`
 
