@@ -147,17 +147,17 @@ The executables are in the directory `$DT/dm/`.
 
 ### `attr2_2pairs`
 
-### `pairs2Boolean`
+### `obj_attr2dm`
 
-### `pairs2attr2`
+### `pairs2dm`
 
 ### `sim2dist`
 
 ### `cols2dm.sh`
 
-### `pairs2dm.sh`
+### `pairs_list2dm.sh`
 
-### `partial2dm.sh`
+### `partial_list2dm.sh`
 
 ## General operations
 
