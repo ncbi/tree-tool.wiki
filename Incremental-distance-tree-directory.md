@@ -46,6 +46,7 @@ Update genogroup information in the database, find genogroup outliers and print 
 * `request2dissim.sh`: Compute dissimilarities for requested pairs of objects.<br>
    Parameters:<br>
     * input file of pairs of objects where each line has format: _obj_name1 obj_name2_
+    * new object file or '': for placement of a new object
     * output file where each line has format: _obj_name1 obj_name2 dissimilarity_, where _dissimilarity_ is a non-negative number, `inf` or `nan`.
     * output log file for error messages. These files are created in the temporary directories `search/` and `dr.out/`.
 
