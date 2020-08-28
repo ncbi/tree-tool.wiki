@@ -24,7 +24,7 @@ which contains the following files and subdirectories.<br>
 * `phen_large`: 0 or 1; 1 means that the files in the `phen/` directory are grouped into subdirectories named `file2hash <file name>`;
 * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
 * `finished`: empty file created if the iterations of the incremental tree building are finished.
-* `latest`: link to the latest released tree.
+* `tree.released`: link to the latest released tree.
 
 ### Optional empty files
 These files are created manually.<br>
