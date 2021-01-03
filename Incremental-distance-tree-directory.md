@@ -8,6 +8,7 @@ which contains the following files and subdirectories.<br>
 * `hybridness_min`: min. hybridness, > 1, or 0 meaning no hybrids identification;
 * `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
 * `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
+* `request_closest_sql`: 0 or 1; 1 means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
 * `server`: SQL server name;
 * `database`: database on the SQL server;
 * `bulk`: local directory for bulk inserts;
