@@ -2,27 +2,27 @@ The data produced by incremental distance tree building must persist.<br>
 They is stored in a specifically organized directory, referred to as an _incremental distance tree directory_, 
 which contains the following files and subdirectories.<br>
 
-### Files with parameters
+### Constant files
 * `grid_min`: min. number of dissimilarity requests to be processed on a grid, > 0;
 * `variance`: parameters to be placed after `makeDistTree -variance`.<br> For example, to implement the variance function L^4.5 this file must contain: `pow -variance_power 4.5`;
 * `hybridness_min`: min. hybridness, > 1, or 0 meaning no hybrids identification;
 * `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
 * `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
-* `request_closest_sql`: 0 or 1; 1 means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
+* `request_closest_sql`: the presence of this file means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
 * `server`: SQL server name;
 * `database`: database on the SQL server;
 * `bulk`: local directory for bulk inserts;
 * `bulk_remote`: path in Universal Naming Convention to the local bulk directory.
+* `large`: the presence of this file means that the files in the `new/` and `phen/` directories are grouped into subdirectories named `file2hash <file name>`;
+* `phen/`: link to the directory with "phenotype" attributes of objects, see [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence);
 
 ### Updatable files and directories<br>
 * `version`: version number of the files;
 * `tree`: distance tree in an internal format;
 * `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
-* `large`: 0 or 1; 1 means that the files in the `new/` and `phen/` directories are grouped into subdirectories named `file2hash <file name>`;
 * `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and then to be removed from this directory, the reservoir of objects;
 * `outlier_genogroup`: optional file with genogroup outliers;
 * `runlog`: start times of the incrementations;
-* `phen/`: directory with "phenotype" attributes of objects, see [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence);
 * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
 * `finished`: empty file created if the iterations of the incremental tree building are finished.
 * `tree.released`: link to the latest released tree.
