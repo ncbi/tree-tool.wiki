@@ -16,7 +16,7 @@ which contains the following files and subdirectories.<br>
 * `large`: the presence of this file means that the files in the `new/` and `phen/` directories are grouped into subdirectories named `file2hash <file name>`;
 * `phen/`: link to the directory with "phenotype" attributes of objects, see [Taxonomy miscongruence](https://github.com/vbrover/dm/wiki/Taxonomy-miscongruence);
 
-### Updatable files and directories<br>
+### Automatically updated files and directories<br>
 * `version`: version number of the files;
 * `tree`: distance tree in an internal format;
 * `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
@@ -27,10 +27,8 @@ which contains the following files and subdirectories.<br>
 * `finished`: empty file created if the iterations of the incremental tree building are finished.
 * `tree.released`: link to the latest released tree.
 
-### Optional empty files
-These files are created manually.<br>
-They act as Boolean flags.<br>
-The presence of these files controls the work of `distTree_inc.sh`:
+### Manually updated files
+The presence of these files acts act as Boolean flags contrlling the work of `distTree_inc.sh`:
 * `stop`: `distTree_inc.sh` must stop; 
 * `skip`: incrementations must be skipped and the next steps must start.
 
