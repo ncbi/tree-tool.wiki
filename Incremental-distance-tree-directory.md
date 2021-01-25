@@ -28,7 +28,7 @@ which contains the following files and subdirectories.<br>
 * `tree.released`: link to the latest released tree.
 
 ### Manually updated files
-The presence of these files acts act as Boolean flags contrlling the work of `distTree_inc.sh`:
+The presence of these files acts act as Boolean flags controlling the work of `distTree_inc.sh`:
 * `stop`: `distTree_inc.sh` must stop; 
 * `skip`: incrementations must be skipped and the next steps must start.
 
