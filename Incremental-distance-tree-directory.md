@@ -3,12 +3,14 @@ They is stored in a specifically organized directory, referred to as an _increme
 which contains the following files and subdirectories.<br>
 
 ### Constant files
-* `grid_min`: min. number of dissimilarity requests to be processed on a grid, > 0;
+* `pairs2dissim.grid`: min. number of dissimilarity requests to be processed on a grid, > 0;
+* `object2dissim.grid`: min. number of invocations of `object2closest.sh` to be processed on a grid, > 0;
 * `variance`: parameters to be placed after `makeDistTree -variance`.<br> For example, to implement the variance function L^4.5 this file must contain: `pow -variance_power 4.5`;
 * `hybridness_min`: min. hybridness, > 1, or 0 meaning no hybrids identification;
 * `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
 * `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
-* `request_closest_sql`: the presence of this file means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
+* `object2closest_sql`: the presence of this file means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
+* `delete_criterion_outliers`: the presence of this file means that all criterion outliers will be deleted from the tree;
 * `server`: SQL server name;
 * `database`: database on the SQL server;
 * `bulk`: local directory for bulk inserts;
@@ -42,8 +44,11 @@ Update genogroup information in the database, find genogroup outliers and print 
    Parameters:<br>
     * list of objects
     * in_tree: 0/1
+* `object2closest.sh`: find approximately 100 closest objects which are in the tree for an input object.<br>
+   Parameter: _input_obj_name_;<br>
+   Printed output: file with 100 lines where each line has format: _found_obj_name_;<br>
 * `outlier2db.sh`
-* `request2dissim.sh`: Compute dissimilarities for requested pairs of objects.<br>
+* `pairs2dissim.sh`: Compute dissimilarities for requested pairs of objects.<br>
    Parameters:<br>
     * input file of pairs of objects where each line has format: _obj_name1 obj_name2_
     * new object file or '': for placement of a new object
@@ -51,12 +56,9 @@ Update genogroup information in the database, find genogroup outliers and print 
     * output log file for error messages. These files are created in the temporary directories `search/` and `dr.out/`.
 
    This script is invoked in parallel.
-* `request_closest.sh`: find approximately 100 closest objects which are in the tree for an input object.<br>
-   Parameter: _input_obj_name_;<br>
-   Printed output: file with 100 lines where each line has format: _found_obj_name_;<br>
-   This script is invoked in parallel.
 * `qc.sh`: quality control: check whether the `tree` file, the subdirectory `new/` and the database agree.<br>
    One dummy parameter "go".
+* `qc_object.sh`: quality control of one object<br>
 
 ### Temporary files created and deleted by `distTree_inc.sh`
 
