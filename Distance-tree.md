@@ -6,7 +6,7 @@ Optimize an existing distance tree or create a distance tree.
 Main parameters:
 * `-input_tree` _tree_: tree file which has been produced by the `-output_tree` parameter;
 * dissimilarity data:
-  * `-data` _data_: data file in Data Master format, see [Data Master format](https://github.com/vbrover/dm/wiki/Data-Master-format), or an incremental distance tree directory ending with `/`;
+  * `-data` _data_: data file in Data Master format, see [Data Master format](https://github.com/ncbi/tree-tool/wiki/Data-Master-format), or an incremental distance tree directory ending with `/`;
   * `-dissim_attr` _dissim_attr_: dissimilarity attribute in the _data_ file;
 * dissimilarity transformations:
   * `-dissim_coeff` _c_: dissimilarities are multiplied by _c_;
