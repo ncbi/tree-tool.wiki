@@ -73,7 +73,7 @@ As a result a file `gain_nodes` is created, where each line has format<br>
 
 which means that `<txonomic name>` is gained at the least common ancestor of assemblies `<asm1>` and `<asm2>`.
 
-### Directory `phen/` in an [Incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory)
+### Directory `phen/` in an [Incremental distance tree directory](https://github.com/ncbi/tree-tool/wiki/Incremental-distance-tree-directory)
 
 If an incremental distance tree directory has the subdirectory `phen/` which is a link to a directory with encoded taxonomic lineages for each reservoir object, then the taxonomy miscongruence for the initial tree can be computed by 
 
