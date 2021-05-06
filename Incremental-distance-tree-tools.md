@@ -1,6 +1,6 @@
 The executables are in the directory `$DT/phylogeny/`.<br>
 All incremental distance tree scripts start with `distTree_inc`.<br>
-The first parameter of these scripts is an [incremental distance tree directory](https://github.com/vbrover/dm/wiki/Incremental-distance-tree-directory).<br>
+The first parameter of these scripts is an [incremental distance tree directory](https://github.com/ncbi/tree-tool/wiki/Incremental-distance-tree-directory).<br>
 
 ### `distTree_inc_init.sh`
 Create an incremental distance tree directory with parameter files and empty scripts.
