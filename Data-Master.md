@@ -16,7 +16,7 @@ which can be:
 * interval (``real``, ``integer`` or ``real2`` in Data Master)
 * ratio (``positive``, ``probability`` or ``positive2`` in Data Master)
 * ``nominal``
-* ordinal (not yet implemented in data Master)
+* ordinal (not yet implemented in Data Master)
 * ``Boolean`` or ``CompactBoolean``
 
 The ``real2`` and ``positive2`` are two-way attributes.
