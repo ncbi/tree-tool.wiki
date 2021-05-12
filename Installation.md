@@ -1,7 +1,7 @@
 ### Install software
 Create the directory `dm/` in the current directory and copy all source files into it.
 
-    git clone https://github.com/vbrover/dm.git
+    git clone https://github.com/ncbi/tree-tool.git
 
 Remember the directory in the environment variable `$DT`:
 
