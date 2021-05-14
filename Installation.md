@@ -30,7 +30,7 @@ Each test should print "SUCCESS!" at the end.
 
     cd $DT/phylogeny
     ./distTree_test.sh go
-    # Time: ~50 min. on a 1200 MHz computer
+    # Time: ~20 min. on a 1200 MHz computer
 
 ### Create database tables
 This is needed for incremental tree building.
