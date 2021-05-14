@@ -5,7 +5,7 @@ Create the directory `dm/` in the current directory and copy all source files in
 
 Remember the directory in the environment variable `$DT`:
 
-    DT=$PWD/dm
+    DT=$PWD/tree-tool
 
 Compile all executables in `$DT/`:
 
