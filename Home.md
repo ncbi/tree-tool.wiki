@@ -13,7 +13,7 @@ The _dissimilarity_ `d` between two objects is the length of the path between th
 
     d(x,y) >= 0
     d(x,y) = d(y,x)
-    x = y => d(x,y) = 0
+    if x = y then d(x,y) = 0
 
 A _distance tree_ of a set of objects is an estimation of their evolution tree where each object is a leaf and the distances between tree leaves approximate the dissimilarities between the objects.<br>
 A _reservoir_ of objects is a collection of objects (directory, database table) which are used for incremental tree building.<br>
