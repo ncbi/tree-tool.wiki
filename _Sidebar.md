@@ -3,7 +3,6 @@
 * [Dependencies](https://github.com/ncbi/tree-tool/wiki/Dependencies)
 * [Installation](https://github.com/ncbi/tree-tool/wiki/Installation)
 * [Data Master](https://github.com/ncbi/tree-tool/wiki/Data-Master)
-* [Dissimilarities](https://github.com/ncbi/tree-tool/wiki/Dissimilarities)
 * [Distance tree](https://github.com/ncbi/tree-tool/wiki/Distance-tree)
 * [Incremental distance tree directory](https://github.com/ncbi/tree-tool/wiki/Incremental-distance-tree-directory)
 * [Incremental distance tree tools](https://github.com/ncbi/tree-tool/wiki/Incremental-distance-tree-tools)
