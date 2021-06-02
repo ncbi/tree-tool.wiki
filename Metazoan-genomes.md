@@ -1,7 +1,7 @@
 # Get the input assemblies
 
 Suppose `genome.list` is a list of Metazoan assembly ids.<br>
-Let the files `genome/<asm>/<asm>.prot` be the protein FASTA files for each assembly `<asm>` in this list of assemblies.
+Let `genome/<asm>/<asm>.prot` be the protein FASTA files for each assembly `<asm>` in this list of assemblies.
 
 # Create the library of universal HMMs `hmm-univ.LIB`
 
