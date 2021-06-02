@@ -15,7 +15,7 @@ Download https://busco-data.ezlab.org/v5/data/lineages/metazoa_odb10.2021-02-24.
     
 For each assembly `<asm>` run
 
-    $DT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 log
+    $DT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 <asm>.log
 
 which will create files
 
