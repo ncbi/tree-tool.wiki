@@ -22,3 +22,27 @@ which will create files
     genome/<asm>/<asm>.univ
     genome/<asm>/<asm>.prot-univ
 
+# Compute dissimilarities
+
+Get the standard script to compute dissimilarities for _Metazoa_:
+
+    $DT/phylogeny/distTree_inc_init_stnd.sh inc genome/Metazoa "" "" "" ""
+
+Create the file with pairs of assemblies:
+
+    $DT/list2pairs genome.list > pairs
+
+Compute the dissimilarities:
+
+    inc/pairs2dissim.sh pairs "" dissim log
+
+(The file `pairs` can be split into parts, `inc/pairs2dissim.sh` can be run on each part separately, and then the `dissim` files can be concatenated.)
+
+Convert the dissimilarity file `dissim` into the Data Master format:
+
+    $DT/dm/pairs2dm dissim 1 "cons" 6  -distance > data.dm
+
+# Make the tree
+
+    $DT/phylogeny/makeDistTree  -threads 5  -data data  -dissim_attr "cons"  -variance linExp  \
+       -optimize  -subgraph_iter_max 10  -noqual  -output_tree tree
