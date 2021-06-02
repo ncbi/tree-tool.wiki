@@ -22,7 +22,7 @@ which will create files
     genome/<asm>/<asm>.univ
     genome/<asm>/<asm>.prot-univ
 
-# Compute dissimilarities
+# Compute dissimilarities based on the universal proteins
 
 Get the standard script to compute dissimilarities for _Metazoa_:
 
