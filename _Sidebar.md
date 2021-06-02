@@ -11,3 +11,4 @@
   * [Class A beta-lactamases](https://github.com/ncbi/tree-tool/wiki/Class-A-beta-lactamases)
   * [Prokaryotic 16S rRNA](https://github.com/ncbi/tree-tool/wiki/Prokaryotic-16S-rRNA)
   * [Bacterial genomes](https://github.com/ncbi/tree-tool/wiki/Bacterial-genomes)
+  * [Metazoan genomes](https://github.com/ncbi/tree-tool/wiki/Metazoan-genomes)
