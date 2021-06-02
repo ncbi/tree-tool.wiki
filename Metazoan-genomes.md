@@ -13,18 +13,12 @@ Download https://busco-data.ezlab.org/v5/data/lineages/metazoa_odb10.2021-02-24.
 
 # Find universal proteins in assemblies
     
-    mkdir log
-    $DT/trav genome "touch log/%f" -threads 10
-
 For each assembly `<asm>` run
 
-    $DT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 log/<asm>
+    $DT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 log
 
 which will create files
 
     genome/<asm>/<asm>.univ
     genome/<asm>/<asm>.prot-univ
 
-Then
-
-    rmdir log
