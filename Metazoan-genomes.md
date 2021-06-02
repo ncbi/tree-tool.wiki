@@ -9,6 +9,7 @@ Download https://busco-data.ezlab.org/v5/data/lineages/metazoa_odb10.2021-02-24.
 
     cat metazoa_odb10/hmms/* > hmms
     $DT/genetics/hmmAddCutoff hmms metazoa_odb10/scores_cutoff GA hmm-univ.LIB
+    rm hmms
 
 # Find universal proteins in assemblies
     
@@ -18,6 +19,11 @@ Download https://busco-data.ezlab.org/v5/data/lineages/metazoa_odb10.2021-02-24.
 For each assembly `<asm>` run
 
     $DT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 log/<asm>
+
+which will create files
+
+    genome/<asm>/<asm>.univ
+    genome/<asm>/<asm>.prot-univ
 
 Then
 
