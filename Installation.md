@@ -45,7 +45,9 @@ Set variables:
     # path in Universal Naming Convention to the bulk insert directory
     BULK_REMOTE=...
 
-Then create tables:
+Do not use `\set semicolon_hack` in your `.sqshrc` file. 
+
+Create tables:
 
     sqsh-ms  -S $SERVER  -D $DATABASE  -i $DT/database/distTree_inc.sql
     
