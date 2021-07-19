@@ -36,6 +36,9 @@ e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
 Incremental distance tree building.<br>
 Requires a computer with large memory.<br>
 
+For a tree with 200,000 objects the addition of new objects has the speed of about 7,000 objects per day using 30 threads on a computer with the speed of 3500 MHz.
+Theoretically, the running time is `O(n log^4 n)` and space is `O(n log^3 n)`, where n is the number of objects.
+
 On finishing, a Data Master format file `leaf_errors.dm` is created.<br>
 This file contains two attributes defined on objects:
 * "leaf_error": normalized object criterion, which theoretically has a standard normal distribution;
