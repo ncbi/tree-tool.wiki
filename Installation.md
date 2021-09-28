@@ -1,22 +1,22 @@
 ### Install software
-Create the directory `dm/` in the current directory and copy all source files into it.
+Copy the source files:
 
     git clone https://github.com/ncbi/tree-tool.git
 
-Remember the directory in the environment variable `$DT`:
+Remember the directory in the environment variable `$TT`:
 
-    DT=$PWD/tree-tool
+    TT=$PWD/tree-tool
 
-Compile all executables in `$DT/`:
+Compile all executables in `$TT/`:
 
-    cd $DT
+    cd $TT
     ./make.sh
 
 The last printed line must be "SUCCESS!".
 
 ### Update software to a new version
 
-    cd $DT
+    cd $TT
     git pull origin master
     ./make.sh
 
@@ -24,11 +24,11 @@ The last printed line must be "SUCCESS!".
 Slow due to extra checks.<br>
 Each test should print "SUCCESS!" at the end.
 
-    cd $DT/dm
+    cd $TT/dm
     ./dm_test.sh 1
     # Time: ~1 min.
 
-    cd $DT/phylogeny
+    cd $TT/phylogeny
     ./distTree_test.sh go
     # Time: ~20 min. on a 1200 MHz computer
 
@@ -47,12 +47,12 @@ Set variables:
 
 Create tables:
 
-    sqsh-ms  -S $SERVER  -D $DATABASE  -i $DT/database/distTree_inc.sql
+    sqsh-ms  -S $SERVER  -D $DATABASE  -i $TT/database/distTree_inc.sql
     
 Test `bulk insert`:
 
     echo -e "5\n10\n15" > list
-    $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE list $DATABASE..List
+    $TT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE list $DATABASE..List
     sqsh-ms  -S $SERVER  -D $DATABASE  -m bcp  -C "select id from List"
 
 The result should be:
