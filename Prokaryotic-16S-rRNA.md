@@ -7,16 +7,16 @@ The name of a file must be the same as the identifier of the sequence in a FASTA
 
 An example of 120 sequences is provided:
 
-    cp $DT/phylogeny/data/16S.fa .
+    cp $TT/phylogeny/data/16S.fa .
     mkdir seq
-    $DT/genetics/splitFastaDna 16S.fa seq
+    $TT/genetics/splitFastaDna 16S.fa seq
     rm 16S.fa
 
 ### Put sequence names into the table `Locus`
 Populate the table `ListC`:
 
     ls seq > seq.list
-    $DT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE seq.list $DATABASE..ListC
+    $TT/database/bulk.sh $SERVER $BULK_LOCAL $BULK_REMOTE seq.list $DATABASE..ListC
 
 Populate the table `Locus` by the SQL command:
 
@@ -26,7 +26,7 @@ Populate the table `Locus` by the SQL command:
 
 ### Create an incremental distance tree directory `inc/`
 
-    $DT/phylogeny/distTree_inc_init_stnd.sh inc $DT/phylogeny/inc/rRNA/bacteria \
+    $TT/phylogeny/distTree_inc_init_stnd.sh inc $TT/phylogeny/inc/rRNA/bacteria \
        $SERVER $DATABASE $BULK_LOCAL $BULK_REMOTE
 
 If the Univa Grid Engine is not available then the example sequences can be processed by disabling the grid engine by this command:
@@ -40,22 +40,22 @@ Create a list of objects `start.list` for the initial tree:
 
 Build an initial tree for 100 sequences:
 
-    $DT/phylogeny/distTree_inc_complete.sh inc start.list
+    $TT/phylogeny/distTree_inc_complete.sh inc start.list
 
 ### Build a tree incrementally from the initial tree
 Create a list of objects `new.list` to add to the tree incrementally:
 
     ls seq > seq.list
-    $DT/setMinus seq.list start.list > new.list
+    $TT/setMinus seq.list start.list > new.list
     rm seq.list
 
 Transfer the objects in `new.list` to `inc/new/`:
 
-    $DT/trav new.list "touch inc/new/%f"
+    $TT/trav new.list "touch inc/new/%f"
  
 Run on a computer with large memory:
 
-    $DT/phylogeny/distTree_inc.sh inc 1
+    $TT/phylogeny/distTree_inc.sh inc 1
 
 
 
