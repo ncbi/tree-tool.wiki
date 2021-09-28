@@ -3,7 +3,7 @@
 # Data Master file format
 
 Files in a `.dm` ("Data Master") format store object-attribute and object-object tables for data analysis.<br>
-These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` should be omitted.
+These files have the extension `.dm`, but when the file names are used as program parameters, the extension `.dm` is omitted.
 
 _Objects_ (or entities) is something which can be sampled and observed.
 
@@ -16,7 +16,7 @@ which can be:
 * interval (``real``, ``integer`` or ``real2`` in Data Master)
 * ratio (``positive``, ``probability`` or ``positive2`` in Data Master)
 * ``nominal``
-* ordinal (not yet implemented in Data Master)
+* ordinal (not implemented)
 * ``Boolean`` or ``CompactBoolean``
 
 The ``real2`` and ``positive2`` are two-way attributes.
@@ -39,7 +39,8 @@ An example of a Data Master file with a dissimilarity two-way attribute `dist` i
      9 10  0  3
     10 11  3  0
 
-The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1. (_Multiplicity_ is the number of repetitions.)<br>
+The first line says that there are 4 objects, each object has a name, but no multiplicity, i.e., each object has multiplicity 1.<br> 
+_Multiplicity_ is the number of repetitions.<br>
 The line after `ATTRIBUTES` says that there is one two-way non-negative attribute `dist` where each number is non-negative and has 0 decimals.<br>
 The 4 lines after `DATA` contain the names of the 4 objects (it is actually an object-attribute table, but there are no one-way attributes).<br>
 Then the line `dist FULL` indicates that below is a square 4 x 4 matrix of the two-way attribute `dist`, aka an object-object table.
@@ -61,7 +62,7 @@ Here there are 501 objects, their names are GenBank assembly identifiers.<br>
 And there are two attributes: one one-way attribute `obj_size` (the length of genomes in bp) and one two-way attribute `cons` ("conservation" dissimilarity).<br>
 The objects and the one-way attribute `obj_size` are in the object-attribute table following the keyword  `DATA`.<br>
 After the object-attribute table there is a square 501 x 501 matrix of the second attribute `cons`.<br>
-The number of decimals, 8 for the attribute `cons`, does not affect the computation, but is used for the printing of the attribute values.
+The number of decimals, 8, for the attribute `cons`, does not affect the computation, but is used for the printing of the attribute values.
 
 The keywords `OBJNUM`, `NAME`, `ATTRIBUTES`, `POSITIVE2` etc. are case-insensitive.<br>
 The names of objects and attributes are case-sensitive.
