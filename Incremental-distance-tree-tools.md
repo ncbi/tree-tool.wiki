@@ -10,14 +10,19 @@ Create an incremental distance tree directory with the parameter files and scrip
   * Genome
     * bacteria
     * fungi
-    * protists
+    * Metazoa
+    * Protists
+    * Viridiplantae
   * rRNA
-    * prokaryotic 16S
+    * bacteria (prokaryotic 16S)
     * fungi
       * ITS
       * 18S
       * 28S
-    * eukaryotic 18S
+    * SSU (eukaryotic 18S)
+    * 5.8S (eukaryotic)
+  * virus
+    * SARS-CoV-2
       
 
 ### `distTree_inc_complete.sh`
