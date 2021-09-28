@@ -8,14 +8,14 @@ Let `genome/<asm>/<asm>.prot` be the protein FASTA files for each assembly `<asm
 Download https://busco-data.ezlab.org/v5/data/lineages/metazoa_odb10.2021-02-24.tar.gz and unpack into the directory `metazoa_odb10/`.<br>
 
     cat metazoa_odb10/hmms/* > hmms
-    $DT/genetics/hmmAddCutoff hmms metazoa_odb10/scores_cutoff GA hmm-univ.LIB
+    $TT/genetics/hmmAddCutoff hmms metazoa_odb10/scores_cutoff GA hmm-univ.LIB
     rm hmms
 
 # Find universal proteins in assemblies
     
 For each assembly `<asm>` run
 
-    $DT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 <asm>.log
+    $TT/genetics/prots2hmm_univ.sh genome/<asm>/<asm> hmm-univ.LIB 1 <asm>.log
 
 which will create files
 
@@ -28,11 +28,11 @@ Remove the assemblies with the number of universal proteins (in file `<asm>.prot
 
 Get the standard script to compute dissimilarities for _Metazoa_:
 
-    $DT/phylogeny/distTree_inc_init_stnd.sh inc genome/Metazoa "" "" "" ""
+    $TT/phylogeny/distTree_inc_init_stnd.sh inc genome/Metazoa "" "" "" ""
 
 Create the file with pairs of assemblies:
 
-    $DT/list2pairs genome.list > pairs
+    $TT/list2pairs genome.list > pairs
 
 Compute the dissimilarities:
 
@@ -42,9 +42,9 @@ Compute the dissimilarities:
 
 Convert the dissimilarity file `dissim` into the Data Master format:
 
-    $DT/dm/pairs2dm dissim 1 "cons" 6  -distance > data.dm
+    $TT/dm/pairs2dm dissim 1 "cons" 6  -distance > data.dm
 
 # Make the tree
 
-    $DT/phylogeny/makeDistTree  -threads 5  -data data  -dissim_attr "cons"  -variance linExp  \
+    $TT/phylogeny/makeDistTree  -threads 5  -data data  -dissim_attr "cons"  -variance linExp  \
        -optimize  -subgraph_iter_max 10  -noqual  -output_tree tree
