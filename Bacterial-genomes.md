@@ -53,7 +53,7 @@ Find universal proteins using the BUSCO HMMs `bacteria_odb10.LIB` and create FAS
 
 Create files with Pfam HMM hashes `<asm>.hash-HMM`:
 
-    $TT/trav genome.list "$DT/genetics/prots2hmm_hash.sh genome/%h/%f/%f.prot Pfam-A.hmm \
+    $TT/trav genome.list "$TT/genetics/prots2hmm_hash.sh genome/%h/%f/%f.prot Pfam-A.hmm \
         0 genome/%h/%f/%f.HMM genome/%h/%f/%f.hash-HMM log"
 
 ### Prepare the database
