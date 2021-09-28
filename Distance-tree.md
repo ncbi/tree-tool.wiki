@@ -1,4 +1,4 @@
-The executables are in the directory `$DT/phylogeny/`.
+The executables are in the directory `$TT/phylogeny/`.
 
 ### `makeDistTree`
 Optimize an existing distance tree or create a distance tree.
@@ -38,16 +38,16 @@ Main parameters:
 * `-threads` _n_: use _n_ processor threads.
 
 #### Examples
-Create a tree using the Data Master file `$DT/phylogeny/data/Saccharomyces.dm`:
+Create a tree using the Data Master file `$TT/phylogeny/data/Saccharomyces.dm`:
 
-    $DT/phylogeny/makeDistTree  -threads 3  -data $DT/phylogeny/data/Saccharomyces \
+    $TT/phylogeny/makeDistTree  -threads 3  -data $TT/phylogeny/data/Saccharomyces \
        -variance linExp  -optimize  -subgraph_iter_max 2 \
        -hybridness_min 1.2  -delete_hybrids Saccharomyces.hybrid  -dissim_boundary 0.675 \
        -output_tree Saccharomyces.tree
 
 Remove all objects from a tree `in.tree` which are not in the list `list`:
 
-    $DT/phylogeny/makeDistTree  -input_tree in.tree  -keep list  -output_tree out.tree
+    $TT/phylogeny/makeDistTree  -input_tree in.tree  -keep list  -output_tree out.tree
 
 
 ### `tree2genogroup`
@@ -67,9 +67,9 @@ Parameter: Input distance tree made by `makeDistTree`.
 #### Example
 Optimize of an existing tree using a subset of dissimilarities with a change of dissimilarity variance:
 
-    $DT/phylogeny/tree2obj.sh Saccharomyces.tree > Saccharomyces.list
-    $DT/dm/dm2subset $DT/phylogeny/data/Saccharomyces Saccharomyces.list > subset.dm
-    $DT/phylogeny/makeDistTree  -threads 3  -input_tree Saccharomyces.tree -data subset 
+    $TT/phylogeny/tree2obj.sh Saccharomyces.tree > Saccharomyces.list
+    $TT/dm/dm2subset $TT/phylogeny/data/Saccharomyces Saccharomyces.list > subset.dm
+    $TT/phylogeny/makeDistTree  -threads 3  -input_tree Saccharomyces.tree -data subset 
       -variance pow  -variance_power 3  -optimize  -subgraph_iter_max 2 
 
 
@@ -91,13 +91,13 @@ Main parameters:
 #### Examples
 Convert a tree from an internal format to Newick adding normalized object criterion to each leaf:
 
-    $DT/phylogeny/printDistTree  -data data/Enterobacteriaceae  -dissim_attr Conservation \
+    $TT/phylogeny/printDistTree  -data $TT/phylogeny/data/Enterobacteriaceae  -dissim_attr Conservation \
       -variance linExp  Enterobacteriaceae.tree  \
       -order  -decimals 4  -ext_name > Enterobacteriaceae.nw
 
 Convert a tree from an internal format to Newick without adding normalized object criterion to each leaf:
 
-    $DT/phylogeny/printDistTree  Enterobacteriaceae.tree  -order  -decimals 4 \
+    $TT/phylogeny/printDistTree  Enterobacteriaceae.tree  -order  -decimals 4 \
        > Enterobacteriaceae.nw
 
 ### `newick2tree`
@@ -114,7 +114,7 @@ Parameter: Input newick tree.
 PAUP* version used: `Portable version 4.0b10 for Unix`
 
 ### Prepare data for PAUP*
-    $DT/phylogeny/attr2_2paup $DT/phylogeny/data/Saccharomyces cons map > Saccharomyces.nex
+    $TT/phylogeny/attr2_2paup $TT/phylogeny/data/Saccharomyces cons map > Saccharomyces.nex
 
 ### Run PAUP*
     $ paup Saccharomyces.nex
@@ -132,7 +132,7 @@ PAUP* version used: `Portable version 4.0b10 for Unix`
 
 ### Run `makeDistTree`
 
-    $DT/phylogeny/makeDistTree -data $DT/phylogeny/data/Saccharomyces -variance sqr \
+    $TT/phylogeny/makeDistTree -data $TT/phylogeny/data/Saccharomyces -variance sqr \
        -variance_dissim -optimize
 
 Takes 2 min.<br>
