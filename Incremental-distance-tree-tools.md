@@ -1,4 +1,4 @@
-The executables are in the directory `$DT/phylogeny/`.<br>
+The executables are in the directory `$TT/phylogeny/`.<br>
 All incremental distance tree scripts start with `distTree_inc`.<br>
 The first parameter of these scripts is an [incremental distance tree directory](https://github.com/ncbi/tree-tool/wiki/Incremental-distance-tree-directory).<br>
 
@@ -30,7 +30,7 @@ This file contains a two-way attribute "dissim" - dissimilarity matrix computed 
 
 ### `calibrateDissims.sh`
 Test specific variance or dissimilarity parameters on a pairwise dissimilarity matrix stored in a Data Master file, 
-e.g., `data.dm` produced by `$DT/phylogeny/distTree_inc_complete.sh`.
+e.g., `data.dm` produced by `$TT/phylogeny/distTree_inc_complete.sh`.
 
 ### `distTree_inc.sh`
 Incremental distance tree building.<br>
