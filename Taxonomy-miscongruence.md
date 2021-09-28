@@ -1,15 +1,15 @@
 ### Installation
 To compute the taxonomy miscongruence, the NCBI taxonomy must be installed into an SQL Server database:
 
-    $DT/ncbitax/load.sh <Server> <Database> NCBI
+    $TT/ncbitax/load.sh <Server> <Database> NCBI
 
-Here `$DT` is the installation directory defined in the section Installation.<br>
+Here `$TT` is the installation directory defined in the section Installation.<br>
 This command will install the NCBI taxonomy on the server `<Server>`, database `<Database>`, schema `NCBI`.<br>
 A user must have DDL permissions in the database, including `create schema`.
 
 ### Checking inconsistent taxonomy ranks
 
-    $DT/ncbitax/integrity.sh <Server> <Database> NCBI
+    $TT/ncbitax/integrity.sh <Server> <Database> NCBI
 
 The tax_ids printed by this script have inconsistent taxonomic lineages.
 
@@ -30,7 +30,7 @@ Let the file `genome.tab` contain two columns: NCBI assembly id and NCBI taxid:
 Create a directory `phen/` with encoded taxonomic lineages for each assembly:
 
     mkdir phen
-    $DT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
+    $TT/trav genome.tab -threads 10 "sqsh-ms -S <Server> -D <Database>  -w 1024 \
        -C %QNCBI.tax2phen %2, 0%Q | grep -v '(return status = 0)' > phen/%1"
 
 This directory will be used in the below sections.
@@ -44,7 +44,7 @@ These attributes are not used in a tree building.
 Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
 Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree:
 
-    $DT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 ""
+    $TT/phylogeny/tree_quality_phen.sh tree "" phen 0 1 ""
 
 The screen output contains a line which looks like:
 
@@ -59,13 +59,13 @@ The value 1.57 in parentheses equals the taxonomy miscongruence divided over the
 Suppose two trees of assemblies are stored in the files `tree1` and `tree2` created by `makeDistTree` or converted to the `makeDistTree` format, and these assemblies are in `phen/`<br>
 Then this command will create two intersection trees and compute the taxonomy miscongruence for each of them:
 
-    $DT/phylogeny/tree2_quality_phen.sh tree1 tree2 phen 0 ""
+    $TT/phylogeny/tree2_quality_phen.sh tree1 tree2 phen 0 ""
 
 ### Assigning taxonomic names to interior nodes
 Suppose a tree file `tree` created by `makeDistTree` contains assemblies in `phen/`.<br>
 Solve the maximum parsimony problem for each taxonomic class present in the assemblies of the tree::
 
-    $DT/phylogeny/tree2names.sh tree phen 0
+    $TT/phylogeny/tree2names.sh tree phen 0
 
 As a result a file `gain_nodes` is created, where each line has format<br>
 
@@ -77,6 +77,6 @@ which means that `<txonomic name>` is gained at the least common ancestor of ass
 
 If an incremental distance tree directory has the subdirectory `phen/` which is a link to a directory with encoded taxonomic lineages for each reservoir object, then the taxonomy miscongruence for the initial tree can be computed by 
 
-    $DT/phylogeny/distTree_inc_tree1_quality.sh
+    $TT/phylogeny/distTree_inc_tree1_quality.sh
 
 and this script will be invoked by `distTree_inc.sh` and `distTree_inc_delete.sh`.
