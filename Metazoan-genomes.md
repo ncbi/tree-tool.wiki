@@ -24,7 +24,7 @@ which will create files
 
 Remove the assemblies with the number of universal proteins (in file `<asm>.prot-univ`) below 850 from `genome.list`.
 
-# Compute dissimilarities based on the universal proteins
+# Compute dissimilarities based on universal proteins
 
 Get the standard script to compute dissimilarities for _Metazoa_:
 
