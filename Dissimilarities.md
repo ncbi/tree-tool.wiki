@@ -9,10 +9,6 @@ The executables are in the directory `$TT/dissim/`.
 
 # Dissimilarities between genomes
 
-### `combine_dissims.sh`
-
-### `combine_dissims3.sh`
-
 ### `hash_request2dissim`
 
-### `prots_pair2dissim`
+### `prot_collection2dissim`
