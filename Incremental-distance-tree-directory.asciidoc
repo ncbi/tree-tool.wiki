@@ -72,5 +72,5 @@ Update genogroup information in the database, find genogroup outliers and print 
 
 ### Temporary files created and deleted by `distTree_inc.sh`
 
-
+* `finished`: file is created when all incrementations have been done.
 
