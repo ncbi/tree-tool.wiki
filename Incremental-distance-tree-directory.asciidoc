@@ -10,6 +10,7 @@ which contains the following files and subdirectories.
 ** `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
 ** `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
 ** `delete_criterion_outliers`: the presence of this file means that all criterion outliers will be deleted from the tree;
+** `good`: list of objects which should not be removed as outliers;
 ** `phen/`: link to the directory with "phenotype" attributes of objects, see https://github.com/ncbi/tree-tool/wiki/Taxonomy-miscongruence/[Taxonomy miscongruence];
 * Database
 ** `server`: SQL server name;
@@ -30,6 +31,7 @@ which contains the following files and subdirectories.
 * `dissim`: file with dissimilarities. Format of a line: _obj_name1 obj_name2 dissimilarity_;
 * `indiscern`: pairs of indiscernible objects;
 * `new/`: directory containing the names (zero-length files) of new objects to be added to the tree and then to be removed from this directory, the reservoir of objects;
+* `good.expanded`: the objects indiscernible with the objects in `good`;
 * `outlier_genogroup`: optional file with genogroup outliers;
 * `runlog`: start times of the incrementations;
 * `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
