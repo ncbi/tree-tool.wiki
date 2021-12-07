@@ -19,7 +19,7 @@ which contains the following files and subdirectories.
 * Grid engine
 ** `pairs2dissim.grid`: min. number of dissimilarity requests to be processed on a grid, > 0;
 ** `object2dissim.grid`: min. number of invocations of `object2closest.sh` to be processed on a grid, > 0;
-** `object2closest_sql`: the presence of this file means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
+** `object2closest.sql`: the presence of this file means that `request_closest.sh` queries an SQL database and the number of concurrent connections must be restricted to 30;
 * Computer processing
 ** `large`: the presence of this file means that the files in the `new/` and `phen/` directories are grouped into subdirectories named `file2hash <file name>`;
 ** `threads`: number of threads; if this file is absent then the parameter `-threads 15` will be used;
