@@ -34,7 +34,7 @@ which contains the following files and subdirectories.
 * `good.expanded`: the objects indiscernible with the objects in `good`;
 * `outlier_genogroup`: optional file with genogroup outliers;
 * `runlog`: start times of the incrementations;
-* `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid.`_version_ contain the output of `makeDistTree -delete_hybrids`;
+* `hist/`: directory with the historic versions of the `tree` files and the temporary files created by `distTree_inc.sh`, where each file has the extension ._version_.<br> Files `hybrid._version_` contain the output of `makeDistTree -delete_hybrids`;
 * `finished`: empty file created if the iterations of the incremental tree building are finished.
 * `tree.released`: link to the latest released tree.
 
