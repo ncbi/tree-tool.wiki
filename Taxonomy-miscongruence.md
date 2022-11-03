@@ -1,5 +1,5 @@
 ### Installation
-To compute the taxonomy miscongruence, the NCBI taxonomy must be installed into an SQL Server database:
+To compute the taxonomy miscongruence of a tree, the NCBI taxonomy must be installed into an SQL Server database:
 
     $TT/ncbitax/load.sh <Server> <Database> NCBI
 
