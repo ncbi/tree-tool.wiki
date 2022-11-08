@@ -2,7 +2,7 @@
 
 * `bash`
 * `make`
-* `g++` of 2014 standard
+* `g++` of 2017 standard
 * `sed`, `awk`, `bc`, `sort`, `date`, `gzip`, `cut`, `grep`, `dirname`, `unix2dos`
 
 ### To compute dissimilarities between biological objects
