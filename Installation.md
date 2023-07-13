@@ -1,7 +1,7 @@
 ### Install software
 Copy the source files:
 
-    git clone https://github.com/ncbi/tree-tool.git
+    git clone https://github.com/ncbi/tree-tool
 
 Remember the directory in the environment variable `$TT`:
 
