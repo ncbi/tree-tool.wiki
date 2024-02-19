@@ -31,7 +31,7 @@ Main parameters:
   * `-deformation_outlier_num_max` _n_: maximum length of _deformation_outlier_list_;
 * hybrid outliers:
   * `-hybridness_min` _hybridness_min_: minimum hybridness of hybrid triangles;
-  * `dissim_boundary` _b_: dissimilarity threshold at which two different dissimilarities are merged causing discontinuity.<br> Hybrid triangles are not identified for dissimilarities close to this value;
+  * `dissim_boundary` _b_: point of discontinuity in the dissimilarity distribution.<br> Hybrid triangles are not identified for dissimilarities close to this value;
   * `-delete_hybrids` _hybrid_triangles_: output file with hybrid triangles;
 * `-reroot_at` _obj1:obj2_: make the middle of the arc of the least common ancestor of the objects named _obj1_ and _obj2_ the root of the tree;
 * `-output_tree` _tree_: create a tree file in internal format;
