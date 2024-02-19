@@ -7,8 +7,8 @@ which contains the following files and subdirectories.
 * Biological parameters
 ** `variance`: parameters to be placed after `makeDistTree -variance`.<br> For example, to implement the variance function L^4.5 this file must contain: `pow -variance_power 4.5`;
 ** `hybridness_min`: min. hybridness, > 1, or 0 meaning no hybrids identification;
-** `dissim_boundary`: Boundary between two merged dissimilarity measures causing discontinuity, > 0 or `NAN`;
-** `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;
+** `dissim_boundary`: Point of discontinuity in the dissimilarity distribution (= genospecies barrier), > 0 or `NAN`;
+** `genogroup_barrier`: dissimilarity barrier for genogroup identification to find genogroup outliers, > 0, or `NAN` meaning no genogroup outliers;  less or equal `dissim_boundary`;
 ** `delete_criterion_outliers`: the presence of this file means that all criterion outliers will be deleted from the tree;
 ** `good`: list of objects which should not be removed as outliers;
 ** `phen/`: link to the directory with "phenotype" attributes of objects, see https://github.com/ncbi/tree-tool/wiki/Taxonomy-miscongruence/[Taxonomy miscongruence];
