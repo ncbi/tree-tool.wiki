@@ -10,7 +10,7 @@ Remember the directory in the environment variable `$TT`:
 Compile all executables in `$TT/`:
 
     cd $TT
-    ./make.sh
+    ./make.sh 0
 
 The last printed line must be "SUCCESS!".
 
