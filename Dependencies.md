@@ -3,7 +3,8 @@
 * `bash`
 * `make`
 * `g++` of 2017 standard
-* `sed`, `awk`, `bc`, `sort`, `date`, `gzip`, `cut`, `grep`, `dirname`, `unix2dos`
+* `sed`, `awk`, `bc`, `sort`, `date`, `gzip`, `cut`, `grep`, `dirname`, `realpath`, `unix2dos`
+* C++ library `zlib`
 
 ### To compute dissimilarities between biological objects
 
